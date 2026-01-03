@@ -35,6 +35,10 @@ Every transition is enforced. State skipping is blocked.
 - Open PRs with valid Story links
 - Request reviews; run tests; suggest improvements
 - Create evidence (screenshots, metrics) in PR descriptions
+- Write files in proper locations per Rule 11:
+  - Tests → `tests/unit/` or `tests/integration/`
+  - Context docs → `.context/`
+  - Temp/debug scripts → `.context/tasks-{id}-{slug}__gh/`
 
 ### ❌ What You CANNOT Do
 - Merge PRs (CODEOWNER only)
@@ -42,8 +46,10 @@ Every transition is enforced. State skipping is blocked.
 - Skip workflow states
 - Change issue state without meeting exit criteria
 - Access secrets/credentials
+- Write temp/debug files to project root (Rule 11 violation)
+- Place tests outside `tests/` directory
 
-**Reference:** `20-rules/10-ai-agent-boundaries.md`
+**Reference:** `20-rules/10-ai-agent-boundaries.md`, `20-rules/11-file-organization.md`
 
 ---
 
@@ -101,6 +107,7 @@ Orphan PR: ❌ Will be blocked by GitHub Actions
 | [20-rules/01-state-machine.md](20-rules/01-state-machine.md) | Mandatory state flow. Learn this cold. |
 | [20-rules/02-definition-of-ready.md](20-rules/02-definition-of-ready.md) | Exit criteria for `state:ready`. |
 | [20-rules/03-definition-of-done.md](20-rules/03-definition-of-done.md) | Exit criteria for `state:done`. |
+| [20-rules/11-file-organization.md](20-rules/11-file-organization.md) | **File placement rules.** Where to write tests, temp files, context. |
 | [50-templates/03-story.md](50-templates/03-story.md) | Story structure with acceptance criteria. |
 | [50-templates/05-pull-request.md](50-templates/05-pull-request.md) | PR template (use for all PRs). |
 | [60-examples/02-pr-with-evidence.md](60-examples/02-pr-with-evidence.md) | Real example of PR with proper evidence. |

@@ -1,0 +1,126 @@
+name: Enforce File Organization
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  check-file-placement:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Need full history to compare with base
+      
+      - name: Check test file placement
+        run: |
+          echo "🔍 Checking test file placement..."
+          
+          # Get list of changed files in this PR
+          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          
+          # Check for test files not in tests/ directory
+          INVALID_TESTS=$(echo "$CHANGED_FILES" | grep -E '^(test_|.*_test\.py|.*_spec\.ts|.*_test\.go)' | grep -v '^tests/' || true)
+          
+          if [ -n "$INVALID_TESTS" ]; then
+            echo "❌ Test files must be in tests/ directory:"
+            echo "$INVALID_TESTS" | sed 's/^/  - /'
+            echo ""
+            echo "Move these files to tests/unit/ or tests/integration/"
+            exit 1
+          fi
+          
+          echo "✅ Test files correctly placed"
+      
+      - name: Check for temp files in root
+        run: |
+          echo "🔍 Checking for temporary files in wrong location..."
+          
+          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          
+          # Check for temp/debug/check scripts in root or src
+          TEMP_FILES=$(echo "$CHANGED_FILES" | grep -E '^(debug_|check_|temp_|scratch_|test_scratch)' || true)
+          
+          if [ -n "$TEMP_FILES" ]; then
+            echo "❌ Temporary/debug files found in wrong location:"
+            echo "$TEMP_FILES" | sed 's/^/  - /'
+            echo ""
+            echo "Move these files to .context/tasks-{id}-{slug}__gh/"
+            echo "Example: .context/tasks-space-framework-123-fix-bug__gh/debug_issue.py"
+            exit 1
+          fi
+          
+          echo "✅ No temp files in wrong location"
+      
+      - name: Check context document placement
+        run: |
+          echo "🔍 Checking context document placement..."
+          
+          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          
+          # Check for context-like documents in root (excluding README.md)
+          MISPLACED_CONTEXT=$(echo "$CHANGED_FILES" | grep -E '^[^/]+_(REPORT|SPEC|DESIGN|ARCHITECTURE|DECISION)\.md$' || true)
+          
+          if [ -n "$MISPLACED_CONTEXT" ]; then
+            echo "⚠️  Context documents found in project root:"
+            echo "$MISPLACED_CONTEXT" | sed 's/^/  - /'
+            echo ""
+            echo "Consider moving to .context/ for consistency:"
+            echo "$MISPLACED_CONTEXT" | sed 's/^/  → .context\//'
+            echo ""
+            echo "This is a WARNING. If intentional, add justification in PR description."
+            # Don't exit 1 - just warn
+          else
+            echo "✅ Context documents correctly placed"
+          fi
+      
+      - name: Check for .gitignore violations
+        run: |
+          echo "🔍 Checking .gitignore compliance..."
+          
+          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          
+          # Check if any .context/tasks-* files are being committed
+          IGNORED_FILES=$(echo "$CHANGED_FILES" | grep -E '^\.context/tasks-' || true)
+          
+          if [ -n "$IGNORED_FILES" ]; then
+            echo "❌ Files in .context/tasks-*/ should be git-ignored:"
+            echo "$IGNORED_FILES" | sed 's/^/  - /'
+            echo ""
+            echo "These are local-only task workspaces and should not be committed."
+            echo "Verify .gitignore contains: .context/tasks-*/"
+            exit 1
+          fi
+          
+          echo "✅ No .gitignore violations"
+      
+      - name: Comment on PR if violations found
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const comment = `## ❌ File Organization Violation (Rule 11)
+            
+            This PR violates **Rule 11: File Organization & Context Hygiene**.
+            
+            ### Required Actions:
+            
+            - **Tests** must be in \`tests/unit/\` or \`tests/integration/\`
+            - **Temp/debug scripts** must be in \`.context/tasks-{id}-{slug}__gh/\`
+            - **Context documents** should be in \`.context/\`
+            - **Task workspaces** must be git-ignored
+            
+            ### Reference:
+            - Rule: \`20-rules/11-file-organization.md\`
+            - Enforcement: \`70-enforcement/17-file-organization.yml\`
+            
+            Please fix the violations and push an update.`;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });

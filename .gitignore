@@ -1,3 +1,7 @@
+# Context: Local-only task workspaces and reports (Rule 11)
+.context/tasks-*/
+.context/reports/
+
 # OS
 .DS_Store
 Thumbs.db
