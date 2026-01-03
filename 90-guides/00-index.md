@@ -12,6 +12,7 @@
 | 02 | Integration | [02-integration.md](02-integration.md) | DevOps |
 | 03 | Customization | [03-customization.md](03-customization.md) | Architects |
 | 04 | Troubleshooting | [04-troubleshooting.md](04-troubleshooting.md) | Everyone |
+| 05 | **Using Agents with Copilot Spaces** | [05-copilot-spaces-agents.md](05-copilot-spaces-agents.md) | **Teams, AI operators** |
 
 ---
 
