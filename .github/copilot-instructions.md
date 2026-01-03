@@ -2,13 +2,16 @@
 
 **Framework:** space_framework (SDLC Governance Control Plane)  
 **Purpose:** AI-native enforcement-first workflow governance  
-**Last Updated:** 2026-01-03
+**Last Updated:** 2026-01-03  
+**Repository:** https://github.com/nsin08/space_framework
 
 ---
 
 ## Big Picture
 
 **space_framework** is an enforcement-first SDLC governance system where AI agents and humans follow identical rules. The core principle: automation enforces policy, not mere documentation. All work flows through a mandatory state machine, with every transition auditable and enforced.
+
+**This is a FRAMEWORK repository** — it contains governance rules, not application code. Projects import these rules using GitHub Copilot Spaces or direct file references.
 
 **Architecture:**
 - **Roles** (10-roles/): AI agent prompts structured by responsibility (Implementer, Reviewer, DevOps, etc.)
@@ -23,6 +26,33 @@ Idea → Approved → Ready → In Progress → In Review → Done → Released
 ```
 
 Every transition is enforced. State skipping is blocked.
+
+---
+
+## Framework-Specific Context
+
+**This repository is the framework itself**, not a project using the framework. When working here:
+
+### What Makes This Repo Different
+- **No application code** — this is documentation, templates, and enforcement workflows
+- **Changes affect all downstream projects** — every edit impacts teams using this framework
+- **No Stories/Epics in this repo** — framework evolution happens via direct PRs with thorough review
+- **Documentation is the deliverable** — markdown files ARE the product
+
+### Build/Test Commands
+This is a documentation-only repository. No build/test commands exist. Validation occurs via:
+- Markdown linting (if configured)
+- Link checking (manual via tools like markdown-link-check)
+- Template validation (manual review by maintainers)
+- Example workflow testing (manual execution in test projects)
+
+### Integration with Projects
+Projects reference this framework via:
+1. **GitHub Copilot Spaces:** `@space_framework` in prompts loads governance rules
+2. **Direct imports:** Copy templates/workflows to project `.github/` directories
+3. **Submodules/subtrees:** (Advanced) Include framework as git submodule
+
+See [90-guides/05-copilot-spaces-agents.md](90-guides/05-copilot-spaces-agents.md) for usage patterns.
 
 ---
 
@@ -48,6 +78,14 @@ Every transition is enforced. State skipping is blocked.
 - Access secrets/credentials
 - Write temp/debug files to project root (Rule 11 violation)
 - Place tests outside `tests/` directory
+- Modify framework rules without maintainer approval
+
+### 🎯 Framework-Specific Constraints
+Since this is the framework repository itself, additional constraints apply:
+- **Documentation consistency:** All changes must align with existing structure
+- **Numbering convention:** Respect directory prefixes (00-09, 10-19, 20-29, etc.)
+- **Template integrity:** Changes to templates affect all downstream projects
+- **No experimental features:** Only production-ready patterns belong here
 
 **Reference:** `20-rules/10-ai-agent-boundaries.md`, `20-rules/11-file-organization.md`
 
@@ -112,6 +150,7 @@ Orphan PR: ❌ Will be blocked by GitHub Actions
 | [50-templates/05-pull-request.md](50-templates/05-pull-request.md) | PR template (use for all PRs). |
 | [60-examples/02-pr-with-evidence.md](60-examples/02-pr-with-evidence.md) | Real example of PR with proper evidence. |
 | [20-rules/10-ai-agent-boundaries.md](20-rules/10-ai-agent-boundaries.md) | Your hard limits. |
+| [90-guides/05-copilot-spaces-agents.md](90-guides/05-copilot-spaces-agents.md) | Using agents with Copilot Spaces. |
 
 ---
 
