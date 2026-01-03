@@ -19,28 +19,7 @@ This framework provides **system-enforced** SDLC governance that works with AI a
 
 ### Initialize Project with Framework
 
-**Prompt to use at project start:**
-
-```markdown
-[Role: Tech Lead]
-
-I'm starting a new project. Help me integrate the space_framework governance system:
-
-1. Add this repo as a submodule to .github/:
-   git submodule add https://github.com/nsin08/space_framework.git .github/space_framework
-
-2. Copy/customize the copilot-instructions.md to the project root (.copilot-instructions.md)
-   Template: .github/space_framework/COPILOT-INSTRUCTIONS-TEMPLATE.md
-   
-3. Enable the GitHub Actions enforcement workflows from .github/space_framework/70-enforcement/:
-   - Copy all workflows to .github/workflows/
-   - Customize paths for this project
-   
-4. Create initial Epic and Story issues using templates from:
-   - .github/space_framework/50-templates/
-
-What's the next step to get started?
-```
+**Prompt to use at project start:** AI agents should use the prompt in [COPILOT-INSTRUCTIONS-TEMPLATE.md](COPILOT-INSTRUCTIONS-TEMPLATE.md) when initializing a new project.
 
 ### Ongoing Usage
 
