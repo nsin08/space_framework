@@ -32,22 +32,24 @@ All files must be placed in designated directories. Temp files, context document
 ❌ src/test_helper.py (source dir)
 ```
 
-### 2. Context & Documentation
+### 2. Agent Workspace (.context/)
 
-| Type | Required Location | Committed? | Purpose |
-|------|------------------|------------|---------|
-| Project specs, reports | `.context/` | ✅ Yes | Shared context |
-| Task workspaces | `.context/tasks-{id}-{slug}__gh/` | ❌ No (git-ignored) | Working files |
-| Milestone reviews | `.context/reports/` | ❌ No (git-ignored) | Generated reports |
-| ADRs (Architecture Decisions) | `.context/decisions/` | ✅ Yes | Historical record |
+| Type | Location | Committed? | Purpose |
+|------|----------|------------|---------|
+| Agent temp files | `.context/tasks-{repo}-{issue}-{slug}__gh/` | ❌ No (git-ignored) | AI agent working directory |
+| Task artifacts | `.context/tasks-{repo}-{issue}-{slug}__gh/*` | ❌ No (git-ignored) | Plans, analyses, scratch work |
+| Reports | `.context/reports/` | ❌ No (git-ignored) | Generated analysis/metrics |
+
+**Purpose:** Agents create isolated task workspaces to avoid cluttering the repo. All `.context/tasks-*` and `.context/reports/` are git-ignored.
 
 **Examples:**
 ```
-✅ .context/ARCHITECTURE.md
-✅ .context/decisions/adr-001-use-github-actions.md
-✅ .context/tasks-space-123-add-auth__gh/plan_space-123.json
-❌ MVP_REPORT.md (root - should be .context/MVP_REPORT.md)
-❌ DESIGN_DECISIONS.md (root - should be .context/DESIGN_DECISIONS.md)
+✅ .context/tasks-space-123-add-auth__gh/plan.md
+✅ .context/tasks-space-123-add-auth__gh/analysis.json
+✅ .context/reports/test-coverage-2024.html
+❌ .context/handoff.md (not a standard requirement)
+❌ .context/project.md (not a standard requirement)
+❌ .context/decisions/ (not a standard location - can be added per project)
 ```
 
 ### 3. Temporary & Debug Scripts

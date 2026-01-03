@@ -22,8 +22,7 @@ Copy this file to `.github/copilot-instructions.md` in your repository. Then cus
 
 Create:
 - .github/copilot-instructions.md (customize from template)
-- .gitignore (with .context/tasks-*/)
-- .context/ structure (handoff.md, project.md, decisions/)
+- .gitignore (with .context/tasks-*/ and .context/reports/ excluded)
 ```
 
 ---
@@ -175,7 +174,23 @@ docs/
 ├── API.md                  # API documentation
 ├── ARCHITECTURE.md         # Architecture overview
 └── SETUP.md                # Development setup
+
+.context/
+├── tasks-*/                # Agent task workspaces (git-ignored)
+└── reports/                # Generated reports (git-ignored)
 ```
+
+### .gitignore Requirements
+
+Ensure your `.gitignore` includes:
+
+```gitignore
+# Agent task workspaces and reports
+.context/tasks-*/
+.context/reports/
+```
+
+Per Rule 11 (File Organization), agents create temporary files in `.context/tasks-{repo}-{issue}-{slug}__gh/` which must be git-ignored.
 ```
 
 ### Branch Naming
