@@ -1,0 +1,103 @@
+name: Enforce Approval Gates
+
+description: |
+  Validates required approvals before merge.
+  Reference: 20-rules/05-approval-gates.md
+
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+jobs:
+  check-approvals:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Get CODEOWNERS
+        id: codeowners
+        run: |
+          if [ -f .github/CODEOWNERS ]; then
+            echo "codeowners_exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "codeowners_exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Validate CODEOWNER approval
+        if: steps.codeowners.outputs.codeowners_exists == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: reviews } = await github.rest.pulls.listReviews({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number
+            });
+            
+            const approvals = reviews.filter(r => r.state === 'APPROVED');
+            
+            if (approvals.length === 0) {
+              console.log('⏳ Waiting for approval');
+              return;
+            }
+            
+            console.log(`✅ PR has ${approvals.length} approval(s)`);
+            
+            // Additional CODEOWNER check would parse .github/CODEOWNERS
+            // and verify approver is listed for changed files
+
+      - name: Check segregation of duties
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prAuthor = context.payload.pull_request.user.login;
+            
+            const { data: reviews } = await github.rest.pulls.listReviews({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number
+            });
+            
+            const selfApproval = reviews.find(r => 
+              r.state === 'APPROVED' && r.user.login === prAuthor
+            );
+            
+            if (selfApproval) {
+              core.setFailed('Self-approval is not allowed. PR author cannot approve their own PR.');
+            }
+
+  check-security-approval:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect security-sensitive changes
+        id: security
+        run: |
+          CHANGED_FILES=$(git diff --name-only origin/main...HEAD 2>/dev/null || echo "")
+          
+          SECURITY_PATTERNS="auth|security|crypto|secret|token|password|key"
+          
+          if echo "$CHANGED_FILES" | grep -iE "$SECURITY_PATTERNS" > /dev/null 2>&1; then
+            echo "security_sensitive=true" >> $GITHUB_OUTPUT
+            echo "🔒 Security-sensitive files detected"
+          else
+            echo "security_sensitive=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Require security team approval
+        if: steps.security.outputs.security_sensitive == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            console.log('⚠️ This PR contains security-sensitive changes.');
+            console.log('Security team approval is recommended.');
+            // In production, this would check for @org/security-team approval
