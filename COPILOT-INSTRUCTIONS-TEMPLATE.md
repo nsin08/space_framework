@@ -17,55 +17,29 @@ Copy this file to `.github/copilot-instructions.md` in your repository. Then cus
 
 **AI agents:** Use this prompt when initializing a new project with space_framework:
 
-### Option 1: Using Copilot Space (Recommended)
+### Option 1: Using Copilot Space (Recommended - No Submodule)
 
-If working within a Copilot Space (e.g., `space_test`), use this prompt:
+If working within a Copilot Space (e.g., `space_test`), use this minimal prompt:
 
 ```markdown
-[Role: Tech Lead] [Space: space_test]
+@space_test Initialize new project with space_framework governance.
 
-I'm starting a new project. Help me integrate the space_framework governance system:
+Reference: nsin08/space_framework
 
-**Context:** This project will use the space_framework for SDLC governance.
-The framework is already available as a reference in this Copilot space.
+Setup:
+1. .github/copilot-instructions.md (based on space_framework/.github/copilot-instructions.md)
+2. .gitignore (with .context/tasks-*/ and .context/reports/)
+3. .github/workflows/ (copy enforcement workflows from space_framework/70-enforcement/)
+4. .context/ structure (handoff.md, project.md, decisions/)
 
-**Tasks:**
-
-1. Add space_framework as a submodule to .github/:
-   git submodule add https://github.com/nsin08/space_framework.git .github/space_framework
-
-2. Create .github/copilot-instructions.md for this project:
-   - Base it on: .github/space_framework/.github/copilot-instructions.md
-   - Customize project-specific sections (see Part 1 template)
-   - Add reference to Rule 11 (file organization & context hygiene)
-
-3. Enable GitHub Actions enforcement workflows:
-   - Copy all workflows from .github/space_framework/70-enforcement/ to .github/workflows/
-   - Customize paths and enforcement level for this project
-   - Recommended: Start with warnings, not blocking
-
-4. Create initial issues from templates:
-   - Use templates in .github/space_framework/50-templates/
-   - Create at least one Epic and one Story to establish workflow
-   - Test state transitions per Rule 01
-
-5. Set up project context structure:
-   - Create .context/handoff.md (team onboarding)
-   - Create .context/project.md (project reference)
-   - Add .context/decisions/ folder (for ADRs)
-   - Ensure .gitignore excludes .context/tasks-*/
-
-**Output:** 
-- Working branch with initialized governance structure
-- PR ready for review with all setup artifacts
-- Clear next steps for team onboarding
-
-What's blocking or unclear?
+Customize for this project and create setup PR.
 ```
 
-### Option 2: Standalone Project Bootstrap
+**Why no submodule?** The Copilot space already has access to nsin08/space_framework - agents can reference it directly without adding as a submodule.
 
-If not using a Copilot Space, use this prompt:
+### Option 2: Standalone Project Bootstrap (With Submodule)
+
+If NOT using a Copilot Space, use this prompt:
 
 ```markdown
 [Role: Tech Lead]
@@ -75,11 +49,11 @@ I'm starting a new project. Help me integrate the space_framework governance sys
 1. Add this repo as a submodule to .github/:
    git submodule add https://github.com/nsin08/space_framework.git .github/space_framework
 
-2. Copy/customize the copilot-instructions.md to the project root (.copilot-instructions.md)
+2. Copy/customize the copilot-instructions.md to .github/:
    Template: .github/space_framework/.github/copilot-instructions.md
    
-3. Enable the GitHub Actions enforcement workflows from .github/space_framework/70-enforcement/:
-   - Copy all workflows to .github/workflows/
+3. Enable the GitHub Actions enforcement workflows:
+   - Copy all workflows from .github/space_framework/70-enforcement/ to .github/workflows/
    - Customize paths for this project
    
 4. Create initial Epic and Story issues using templates from:
