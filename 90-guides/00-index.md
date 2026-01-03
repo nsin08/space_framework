@@ -6,13 +6,11 @@
 
 ## Available Guides
 
-| # | Guide | File | Audience |
-|---|-------|------|----------|
-| 01 | Adoption | [01-adoption.md](01-adoption.md) | New teams |
-| 02 | Integration | [02-integration.md](02-integration.md) | DevOps |
-| 03 | Customization | [03-customization.md](03-customization.md) | Architects |
-| 04 | Troubleshooting | [04-troubleshooting.md](04-troubleshooting.md) | Everyone |
-| 05 | **Using Agents with Copilot Spaces** | [05-copilot-spaces-agents.md](05-copilot-spaces-agents.md) | **Teams, AI operators** |
+| # | Guide | File | Audience | Purpose |
+|---|-------|------|----------|---------|
+| 03 | **Initialization Prompts** | [03-initialization-prompts.md](03-initialization-prompts.md) | **Teams starting new projects** | **Copy-paste prompts for bootstrapping with space_framework** |
+| 04 | **Project Initialization** | [04-project-initialization.md](04-project-initialization.md) | **DevOps, Tech Leads, PMs** | **Step-by-step guide for setting up a new project (when to use V2, discovery workflow)** |
+| 05 | **Using Agents with Copilot Spaces** | [05-copilot-spaces-agents.md](05-copilot-spaces-agents.md) | **Teams, AI operators** | **How to use @space_framework and @space_project for context delegation** |
 
 ---
 
