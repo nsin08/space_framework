@@ -13,7 +13,8 @@
 | 05 | **Using Agents with Copilot Spaces** | [05-copilot-spaces-agents.md](05-copilot-spaces-agents.md) | **Teams, AI operators** | **How to use @space_framework and @space_project for context delegation** |
 | 06 | **Project Boards + Cadence** | [06-project-boards.md](06-project-boards.md) | **PMs, Tech Leads** | **Tokenless GitHub Projects setup + SDLC operating cadence (Phase A)** |
 | 07 | **Operating Manual** | [07-operating-manual.md](07-operating-manual.md) | **PMs, Tech Leads, CODEOWNERS** | **Day-to-day SDLC + PM operating model (Phase A)** |
-| 08 | **Installation Guide (Python)** | [04-project-initialization.md](04-project-initialization.md) | **DevOps, Tech Leads, PMs** | **Python 3.11 venv installation path for templates/workflows** |
+| 08 | **End-to-End Demo (Phase A)** | [08-end-to-end-demo.md](08-end-to-end-demo.md) | **PMs, Tech Leads, Contributors** | **Walkthrough from Epic to Release using this repo as the demo target** |
+| 09 | **Installation Guide (Python)** | [04-project-initialization.md](04-project-initialization.md) | **DevOps, Tech Leads, PMs** | **Python 3.11 venv installation path for templates/workflows** |
 
 ---
 
