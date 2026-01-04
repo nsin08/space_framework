@@ -23,7 +23,7 @@ Task: Create Epic with clear acceptance criteria and Stories
 
 Steps:
 1. Review Client's Idea (understand problem, not solution)
-2. Create Epic using 50-templates/02-epic-template.md
+2. Create Epic using 50-templates/02-epic.md
 3. Link to parent Idea: "Parent: #<idea-id>"
 4. Write acceptance criteria (specific, measurable, testable)
 5. Define non-goals (what's explicitly out of scope)
@@ -62,8 +62,8 @@ If unclear:
 
 | Artifact | Template | Location |
 |----------|----------|----------|
-| Epic Issue | 50-templates/02-epic-template.md | GitHub Issues |
-| Story Issues | 50-templates/03-story-template.md | GitHub Issues |
+| Epic Issue | 50-templates/02-epic.md | GitHub Issues |
+| Story Issues | 50-templates/03-story.md | GitHub Issues |
 | Backlog | Prioritized issues | GitHub Project |
 
 ## Acceptance Criteria Format

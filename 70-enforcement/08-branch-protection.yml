@@ -1,5 +1,5 @@
 # Branch Protection - Enforce merge requirements
-# Reference: workflow-system/rules/01-state-machine.md
+# Reference: 20-rules/01-state-machine.md
 # Enforces: No direct pushes, PR approvals, CI passing
 
 name: "Branch: Protection Status Check"

@@ -6,14 +6,15 @@
 
 ## Available Templates
 
-| # | Template | File | Used For |
-|---|----------|------|----------|
-| 01 | Idea | [01-idea-template.md](01-idea-template.md) | Initial feature requests |
-| 02 | Epic | [02-epic-template.md](02-epic-template.md) | Large features |
-| 03 | Story | [03-story-template.md](03-story-template.md) | Implementation tasks |
-| 04 | Pull Request | [04-pr-template.md](04-pr-template.md) | Code changes |
-| 05 | DoR Checklist | [05-dor-checklist.md](05-dor-checklist.md) | Ready validation |
-| 06 | DoD Checklist | [06-dod-checklist.md](06-dod-checklist.md) | Done validation |
+| Template | File | Used For |
+|----------|------|----------|
+| Idea | [01-idea.md](01-idea.md) | Initial feature requests |
+| Epic | [02-epic.md](02-epic.md) | Large features |
+| Story | [03-story.md](03-story.md) | Implementable units of work |
+| Task | [04-task.md](04-task.md) | Engineering tasks (docs/chore/refactor) |
+| Pull Request | [05-pull-request.md](05-pull-request.md) | Code changes (PR body template) |
+| DoR Checklist | [05-dor-checklist.md](05-dor-checklist.md) | Ready validation |
+| DoD Checklist | [06-dod-checklist.md](06-dod-checklist.md) | Done validation |
 
 ## Usage
 

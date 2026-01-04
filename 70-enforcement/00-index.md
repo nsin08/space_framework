@@ -24,6 +24,7 @@
 | 14 | Definition of Done | [14-definition-of-done.yml](14-definition-of-done.yml) | Rule 03: DoD Checklist |
 | 15 | Labeling Standard | [15-labeling-standard.yml](15-labeling-standard.yml) | Label Consistency |
 | 16 | Commit Linting | [16-commit-lint.yml](16-commit-lint.yml) | Conventional Commits |
+| 17 | File Organization | [17-file-organization.yml](17-file-organization.yml) | Rule 11: File Placement & Context Hygiene |
 
 ## Installation
 

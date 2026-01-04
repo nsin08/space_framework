@@ -15,7 +15,7 @@
 
 **Architecture:**
 - **Roles** (10-roles/): AI agent prompts structured by responsibility (Implementer, Reviewer, DevOps, etc.)
-- **Rules** (20-roles/): ENFORCED governance (state machine, DoR, DoD, approval gates)
+- **Rules** (20-rules/): ENFORCED governance (state machine, DoR, DoD, approval gates)
 - **Templates** (50-templates/): Issue/PR structures matching framework requirements
 - **Enforcement** (70-enforcement/): GitHub Actions workflows + branch protection rules
 - **Examples** (60-examples/): Real-world workflow demonstrations

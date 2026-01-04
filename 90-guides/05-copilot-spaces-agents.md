@@ -168,7 +168,7 @@ Create:
 
 **Step 2: Customize .github/copilot-instructions.md**
 
-Use [COPILOT-INSTRUCTIONS-TEMPLATE.md](../COPILOT-INSTRUCTIONS-TEMPLATE.md) from space_framework.
+Use [COPILOT-INSTRUCTIONS-TEMPLATE-V2.md](../COPILOT-INSTRUCTIONS-TEMPLATE-V2.md) from space_framework.
 
 Customize:
 - Part 2: Project Identity (name, repo, team)

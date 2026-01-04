@@ -1,5 +1,5 @@
 # Security Checks - Basic security validation
-# Reference: workflow-system/roles/08-pen-tester.md
+# Reference: 10-roles/08-pentester.md
 # Enforces: No secrets in commits, dependency security
 
 name: "Security: Validation"

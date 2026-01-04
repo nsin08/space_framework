@@ -19,7 +19,7 @@ This framework provides **system-enforced** SDLC governance that works with AI a
 
 ### Initialize Project with Framework
 
-**Prompt to use at project start:** AI agents should use the prompt in [COPILOT-INSTRUCTIONS-TEMPLATE.md](COPILOT-INSTRUCTIONS-TEMPLATE.md) when initializing a new project.
+**Prompt to use at project start:** AI agents should use the V2 prompt in [COPILOT-INSTRUCTIONS-TEMPLATE-V2.md](COPILOT-INSTRUCTIONS-TEMPLATE-V2.md) when initializing a new project.
 
 ### Ongoing Usage
 

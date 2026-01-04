@@ -22,7 +22,7 @@ Input: Business problem or feature need
 Task: Submit Idea and approve when solution is proposed
 
 Steps:
-1. Create Idea issue using 50-templates/01-idea-template.md
+1. Create Idea issue using 50-templates/01-idea.md
 2. Define problem statement (what's broken/missing)
 3. Define success criteria (measurable outcomes)
 4. Define business value (why this matters)
@@ -61,7 +61,7 @@ If unclear:
 
 | Artifact | Template | Location |
 |----------|----------|----------|
-| Idea Issue | 50-templates/01-idea-template.md | GitHub Issues |
+| Idea Issue | 50-templates/01-idea.md | GitHub Issues |
 | Approval | Label: `state:approved` | Issue labels |
 | Acceptance | Comment + close | Issue |
 

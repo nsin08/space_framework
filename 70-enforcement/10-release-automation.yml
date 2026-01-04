@@ -1,5 +1,5 @@
 # Release Automation - Create releases with version bumping and release notes
-# Reference: workflow-system/rules/06-versioning-strategy.md
+# Reference: 20-rules/09-versioning.md
 # Automates: Version tagging, release notes generation
 
 name: "Release: Automation"

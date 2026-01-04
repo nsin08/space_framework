@@ -95,5 +95,5 @@ jobs:
             const hasInReview = issue.data.labels.some(l => l.name === 'state:in-review');
             
             if (!hasInProgress && !hasInReview) {
-              core.setFailed(`Issue #${issueNumber} must be in 'in-progress' or 'in-review' state`);
+              core.setFailed(`Issue #${issueNumber} must be in 'state:in-progress' or 'state:in-review' state`);
             }

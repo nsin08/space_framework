@@ -1,5 +1,5 @@
 # Issue Validation - Enforce Issue Quality Rules
-# Reference: workflow-system/rules/02-definition-of-ready.md
+# Reference: 20-rules/02-definition-of-ready.md
 # Enforces: Issue template, labels, success criteria
 
 name: "Issue: Validation"
@@ -21,7 +21,7 @@ jobs:
             const labels = issue.labels.map(l => l.name);
             
             // Required: one of these labels
-            const requiredLabels = ['idea', 'epic', 'story', 'task', 'bug', 'question'];
+            const requiredLabels = ['type:idea', 'type:epic', 'type:story', 'type:task', 'type:bug', 'type:question'];
             const hasRequired = labels.some(l => requiredLabels.includes(l));
             
             if (!hasRequired && !issue.pull_request) {
@@ -30,12 +30,12 @@ jobs:
                 
                 Please add one of: ${requiredLabels.join(', ')}
                 
-                - idea: New feature request
-                - epic: Large feature or initiative
-                - story: Implementable user story
-                - task: Engineering task
-                - bug: Bug report
-                - question: Question or discussion`);
+                - type:idea: New feature request
+                - type:epic: Large feature or initiative
+                - type:story: Implementable unit of work
+                - type:task: Engineering task
+                - type:bug: Bug report
+                - type:question: Question or discussion`);
             } else {
               console.log(`✅ Issue has label(s): ${labels.join(', ')}`);
             }
@@ -51,7 +51,7 @@ jobs:
             const issue = context.payload.issue;
             const labels = issue.labels.map(l => l.name);
             
-            if (labels.includes('epic')) {
+            if (labels.includes('type:epic')) {
               const body = issue.body || '';
               
               // Check for key sections
@@ -67,7 +67,7 @@ jobs:
                   ✅ Has Success Criteria: ${hasSuccess}
                   ✅ Has Non-Goals: ${hasNonGoals}
                   
-                  Use template: ISSUE_TEMPLATE/01-epic.md`);
+                  Use template: .github/ISSUE_TEMPLATE/02-epic.md (from 50-templates/02-epic.md)`);
               }
             }
 
@@ -82,7 +82,7 @@ jobs:
             const issue = context.payload.issue;
             const labels = issue.labels.map(l => l.name);
             
-            if (labels.includes('story')) {
+            if (labels.includes('type:story')) {
               const body = issue.body || '';
               
               // Check for key sections
@@ -100,6 +100,6 @@ jobs:
                   - [ ] Criterion 2 is met
                   - [ ] Criterion 3 is met
                   
-                  Use template: ISSUE_TEMPLATE/02-story-task.md`);
+                  Use template: .github/ISSUE_TEMPLATE/03-story.md (from 50-templates/03-story.md)`);
               }
             }

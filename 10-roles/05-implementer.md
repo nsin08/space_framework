@@ -28,7 +28,7 @@ Steps:
 3. Implement MINIMAL solution (only what's in criteria)
 4. Add tests proving EACH criterion is met
 5. Update docs (README, API docs if applicable)
-6. Open PR using 50-templates/04-pr-template.md
+6. Open PR using 50-templates/05-pull-request.md
 7. Add "Closes #<story-id>" to PR body
 8. Map each criterion to test evidence
 9. Request review
@@ -73,7 +73,7 @@ If unclear:
 | Implementation | Source code | Repository |
 | Tests | Test files | tests/ |
 | Documentation | README, API docs | docs/ |
-| Pull Request | 50-templates/04-pr-template.md | GitHub PRs |
+| Pull Request | 50-templates/05-pull-request.md | GitHub PRs |
 
 ## Evidence Mapping Format
 

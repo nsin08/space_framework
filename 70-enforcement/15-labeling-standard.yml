@@ -22,12 +22,20 @@ jobs:
             
             // Valid label categories
             const validLabels = {
-              type: ['idea', 'epic', 'story', 'task', 'bug', 'feature', 'chore', 'docs', 'test'],
-              state: ['intake', 'spec-ready', 'in-progress', 'in-review', 'done', 'released'],
+              type: [
+                'idea', 'epic', 'story', 'task', 'bug', 'feature', 'chore', 'docs', 'test', 'question',
+                'type:idea', 'type:epic', 'type:story', 'type:task', 'type:bug', 'type:feature', 'type:chore', 'type:docs', 'type:test', 'type:question'
+              ],
+              state: [
+                'intake', 'spec-ready', 'in-progress', 'in-review', 'done', 'released',
+                'state:idea', 'state:approved', 'state:ready', 'state:in-progress', 'state:in-review', 'state:done', 'state:released', 'state:blocked', 'state:on-hold', 'state:rejected'
+              ],
               priority: ['priority-critical', 'priority-high', 'priority-medium', 'priority-low'],
               size: ['size-xs', 'size-s', 'size-m', 'size-l', 'size-xl'],
               status: ['blocked', 'on-hold', 'duplicate', 'wontfix', 'needs-review']
             };
+            
+            const recommendedTypeLabels = validLabels.type.filter(l => l.startsWith('type:'));
             
             const allValid = Object.values(validLabels).flat();
             const invalid = labels.filter(l => !allValid.includes(l));
@@ -47,6 +55,6 @@ jobs:
                 core.warning(
                   `⚠️  Issue #${issue.number} missing type label
                   
-                  Add one of: ${validLabels.type.join(', ')}`);
+                  Add one of: ${recommendedTypeLabels.join(', ')}`);
               }
             }

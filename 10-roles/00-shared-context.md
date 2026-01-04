@@ -28,8 +28,8 @@ Every agent response MUST follow this 5-part structure:
 ## 3. Artifacts
 | Artifact | Template | Action |
 |----------|----------|--------|
-| Issue #X | 50-templates/03-story-template.md | Create |
-| PR #Y | 50-templates/04-pr-template.md | Create |
+| Issue #X | 50-templates/03-story.md | Create |
+| PR #Y | 50-templates/05-pull-request.md | Create |
 
 ## 4. Tool Plan
 ```bash

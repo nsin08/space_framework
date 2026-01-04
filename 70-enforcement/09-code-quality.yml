@@ -1,5 +1,5 @@
 # Code Quality - Basic quality checks
-# Reference: workflow-system/rules/03-definition-of-done.md
+# Reference: 20-rules/03-definition-of-done.md
 # Enforces: Tests passing, no syntax errors
 
 name: "Code: Quality Checks"
@@ -125,7 +125,7 @@ jobs:
                 - API documentation (if API changes)
                 - Code comments (for complex logic)
                 
-                See: workflow-system/rules/03-definition-of-done.md`);
+                See: 20-rules/03-definition-of-done.md`);
             } else if (docsChanged) {
               console.log('✅ Documentation updated');
             }

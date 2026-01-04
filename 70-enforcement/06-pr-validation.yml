@@ -1,5 +1,5 @@
 # PR Validation - Enforce PR Hygiene Rules
-# Reference: workflow-system/rules/05-pr-hygiene.md
+# Reference: 20-rules/08-pr-hygiene.md
 # Enforces: PR template, title format, issue linking, branch naming
 
 name: "PR: Validation"
@@ -63,7 +63,7 @@ jobs:
                 - Body: "This PR fixes #99"
                 - Body: "Resolves: #15"
                 
-                See: workflow-system/rules/04-artifact-linking.md`
+                See: 20-rules/04-artifact-linking.md`
               );
             } else {
               const issueNum = matches[2];
@@ -95,7 +95,7 @@ jobs:
                 - docs/8-api-readme
                 
                 Current branch: "${branch}"
-                See: workflow-system/rules/07-branching-strategy.md`
+                See: 20-rules/07-branch-naming.md`
               );
             } else {
               console.log(`✅ Branch naming valid: ${branch}`);
@@ -152,7 +152,7 @@ jobs:
                 - Documentation updates
                 - Type of change (feat/fix/chore)
                 
-                See: ISSUE_TEMPLATE/00-pull-request-template.md`);
+                See: .github/pull_request_template.md (install from 50-templates/05-pull-request.md)`);
             } else {
               console.log('✅ PR template adequately filled');
             }

@@ -1,5 +1,5 @@
 # Definition of Done (DoD) Enforcement
-# Reference: workflow-system/rules/03-definition-of-done.md
+# Reference: 20-rules/03-definition-of-done.md
 # Enforces: DoD checklist completion before PR merge
 
 name: "PR: Definition of Done"
@@ -44,7 +44,7 @@ jobs:
                 - [ ] CI green
                 - [ ] No regressions
                 
-                See: workflow-system/rules/03-definition-of-done.md`);
+                See: 20-rules/03-definition-of-done.md`);
               return;
             }
             
@@ -92,7 +92,7 @@ jobs:
                 | Returns 200 | ✅ | test_health_returns_200 (tests/health.py:L10-L15) PASSING |
                 | Includes timestamp | ✅ | test_has_timestamp (tests/health.py:L20-L25) PASSING |
                 
-                See: workflow-system/rules/03-definition-of-done.md`);
+                See: 20-rules/03-definition-of-done.md`);
             } else if (hasEvidenceTable) {
               console.log('✅ Evidence mapping provided');
             }

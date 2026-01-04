@@ -1,5 +1,5 @@
 # Definition of Ready (DoR) Enforcement
-# Reference: workflow-system/rules/02-definition-of-ready.md
+# Reference: 20-rules/02-definition-of-ready.md
 # Enforces: DoR checklist completion before work starts
 
 name: "Issues: Definition of Ready"
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     if: |
       github.event_name == 'issues' && 
-      contains(github.event.issue.labels.*.name, 'in-progress')
+      contains(github.event.issue.labels.*.name, 'state:in-progress')
     steps:
       - uses: actions/github-script@v7
         with:
@@ -29,7 +29,7 @@ jobs:
             const dorPattern = /## Definition of Ready|## DoR/i;
             const checkboxPattern = /- \[([ x])\]/g;
             
-            if (labels.includes('in-progress') && !labels.includes('epic')) {
+            if (labels.includes('state:in-progress') && !labels.includes('type:epic')) {
               const hasDor = dorPattern.test(body);
               const checkboxes = body.match(checkboxPattern) || [];
               
@@ -47,7 +47,7 @@ jobs:
                   - [ ] Owner assigned
                   - [ ] Tech Lead validated feasibility
                   
-                  See: workflow-system/rules/02-definition-of-ready.md`);
+                  See: 20-rules/02-definition-of-ready.md`);
                 return;
               }
               

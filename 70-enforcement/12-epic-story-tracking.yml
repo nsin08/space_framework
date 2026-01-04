@@ -1,5 +1,5 @@
 # Epic & Story Tracking - Maintain issue hierarchy
-# Reference: workflow-system/rules/04-artifact-linking.md
+# Reference: 20-rules/04-artifact-linking.md
 # Enforces: Story parent links, Epic status tracking
 
 name: "Issues: Epic/Story Tracking"
@@ -23,7 +23,7 @@ jobs:
             const labels = issue.labels.map(l => l.name);
             
             // Only check stories (not epics)
-            if (labels.includes('story') && !labels.includes('epic')) {
+            if (labels.includes('type:story') && !labels.includes('type:epic')) {
               const body = issue.body || '';
               const parentPattern = /parent:\s*#(\d+)|epic:\s*#(\d+)|epic\s*issue:\s*#(\d+)/i;
               const match = body.match(parentPattern);
@@ -42,7 +42,7 @@ jobs:
                   ## Parent Epic
                   #42
                   
-                  See: workflow-system/rules/04-artifact-linking.md`);
+                  See: 20-rules/04-artifact-linking.md`);
               } else {
                 const epicNum = match[1] || match[2] || match[3];
                 console.log(`✅ Story #${issue.number} linked to Epic #${epicNum}`);
