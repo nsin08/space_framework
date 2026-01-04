@@ -102,7 +102,7 @@ python scripts\install_framework.py --source-root C:\path\to\space_framework --r
 | Field | Example | Required? |
 |-------|---------|-----------|
 | Project name | "auth-service" | ✅ |
-| Repository URL | https://github.com/myorg/auth-service | ✅ |
+| Repository URL | `https://github.com/myorg/auth-service` | ✅ |
 | Primary language | Python 3.11 | ✅ |
 | CODEOWNER GitHub handle | @alice | ✅ |
 | Tech Lead GitHub handle | @bob | ✅ |
@@ -129,7 +129,7 @@ Use the minimal info to populate:
 | Item | Value |
 |------|-------|
 | **Language** | Python 3.11 |
-| **Repository** | https://github.com/myorg/auth-service |
+| **Repository** | `https://github.com/myorg/auth-service` |
 | **CODEOWNER** | @alice |
 | **Tech Lead** | @bob |
 | **PM** | @charlie |
