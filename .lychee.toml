@@ -1,0 +1,23 @@
+exclude = [
+  "file://*",
+  "mailto:*",
+  "^https://raw.githubusercontent.com/"
+]
+exclude_path = [
+  ".git/",
+  ".context/",
+  "node_modules/"
+]
+timeout = 20
+max_retries = 2
+accept = [
+  "200",
+  "204",
+  "206"
+]
+exclude_all_private = true
+scheme = ["http", "https"]
+
+[Markdown]
+check_fragments = true
+exclude_file = ".lycheeignore"
