@@ -73,7 +73,9 @@ Use labels to drive the board:
 
 - Kanban columns map 1:1 to `state:*` labels.
 - Filters and groupings use `type:*` labels.
-- “Blocked” can be a dedicated view filter for `state:blocked` and/or `state:on-hold`.
+- "Blocked" can be a dedicated view filter for `state:blocked` and/or `state:on-hold`.
+
+**Note:** Creating/managing GitHub Projects via GitHub CLI requires additional auth scopes (`project`, `read:project`) and appropriate permissions for the target owner.
 
 ## Label Setup Checklist (New Repo)
 

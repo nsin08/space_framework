@@ -31,6 +31,10 @@ Steps:
 7. Update stakeholders on progress
 8. Coordinate releases with DevOps
 
+Project board setup (Phase A):
+- Use `90-guides/06-project-boards.md` for a tokenless setup recipe.
+- If using GitHub CLI to create/manage Projects, ensure `gh` has scopes: `project`, `read:project` (`gh auth refresh -h github.com -s project,read:project`).
+
 Deliver:
 - Assigned Stories (IC set as assignee)
 - Updated project board
