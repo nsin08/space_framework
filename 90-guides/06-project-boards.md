@@ -35,6 +35,27 @@ Ensure the canonical label taxonomy exists in the repo:
 - Template: **Board** (Kanban)
 - Title: **SDLC Governance - [Project Name]**
 
+### CLI alternative (optional)
+
+You can create and manage Projects via GitHub CLI, but it requires extra auth scopes.
+
+**Prerequisites:**
+- `gh` authenticated with `project` and `read:project` scopes:
+  - `gh auth refresh -h github.com -s project,read:project`
+- Permission to create Projects for the owner you choose:
+  - If you run `--owner <org>`, you must have permission to create Projects for that org.
+  - If you run `--owner <your-user>`, you can create Projects under your user account.
+
+**Create Project:**
+```bash
+gh project create --owner <org-or-user> --title "SDLC Governance - <project>"
+```
+
+**Link repo to Project:**
+```bash
+gh project link <project-number> --owner <org-or-user> --repo <owner>/<repo>
+```
+
 ### Step 2: Add required fields
 
 **Required fields (keep it minimal):**
