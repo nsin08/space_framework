@@ -75,6 +75,26 @@ curl -s https://raw.githubusercontent.com/nsin08/space_framework/main/COPILOT-IN
 
 Or manually copy from this repo: `COPILOT-INSTRUCTIONS-TEMPLATE-V2.md`
 
+---
+
+### Optional: Install templates + workflows via Python (recommended)
+
+Use Python 3.11 in a virtual environment to install templates/workflows into a target repo:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python scripts/install_framework.py --source-root /path/to/space_framework --repo-root /path/to/your-repo
+```
+
+On Windows PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+python scripts\install_framework.py --source-root C:\path\to\space_framework --repo-root C:\path\to\your-repo
+```
+
 ### Step 2: Gather Minimal Information
 
 **These are the ONLY things you need day-1:**
@@ -82,7 +102,7 @@ Or manually copy from this repo: `COPILOT-INSTRUCTIONS-TEMPLATE-V2.md`
 | Field | Example | Required? |
 |-------|---------|-----------|
 | Project name | "auth-service" | ✅ |
-| Repository URL | https://github.com/myorg/auth-service | ✅ |
+| Repository URL | `https://github.com/myorg/auth-service` | ✅ |
 | Primary language | Python 3.11 | ✅ |
 | CODEOWNER GitHub handle | @alice | ✅ |
 | Tech Lead GitHub handle | @bob | ✅ |
@@ -109,7 +129,7 @@ Use the minimal info to populate:
 | Item | Value |
 |------|-------|
 | **Language** | Python 3.11 |
-| **Repository** | https://github.com/myorg/auth-service |
+| **Repository** | `https://github.com/myorg/auth-service` |
 | **CODEOWNER** | @alice |
 | **Tech Lead** | @bob |
 | **PM** | @charlie |
