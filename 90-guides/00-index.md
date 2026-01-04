@@ -14,7 +14,8 @@
 | 06 | **Project Boards + Cadence** | [06-project-boards.md](06-project-boards.md) | **PMs, Tech Leads** | **Tokenless GitHub Projects setup + SDLC operating cadence (Phase A)** |
 | 07 | **Operating Manual** | [07-operating-manual.md](07-operating-manual.md) | **PMs, Tech Leads, CODEOWNERS** | **Day-to-day SDLC + PM operating model (Phase A)** |
 | 08 | **End-to-End Demo (Phase A)** | [08-end-to-end-demo.md](08-end-to-end-demo.md) | **PMs, Tech Leads, Contributors** | **Walkthrough from Epic to Release using this repo as the demo target** |
-| 09 | **Installation Guide (Python)** | [04-project-initialization.md](04-project-initialization.md) | **DevOps, Tech Leads, PMs** | **Python 3.11 venv installation path for templates/workflows** |
+| 09 | **Release + Versioning (Phase A)** | [09-release-versioning.md](09-release-versioning.md) | **Maintainers, Tech Leads** | **SemVer, changelog, upgrade notes, and release checklist** |
+| 10 | **Installation Guide (Python)** | [04-project-initialization.md](04-project-initialization.md) | **DevOps, Tech Leads, PMs** | **Python 3.11 venv installation path for templates/workflows** |
 
 ---
 
