@@ -30,7 +30,9 @@ Examples:
 
 ## 2) Changelog + Upgrade Notes
 
-Each release should include:
+For Phase A, the **single source of truth is the GitHub Release notes**.
+
+Each release note should include:
 
 - **Changelog**: grouped by Added, Changed, Fixed
 - **Upgrade Notes**: highlight any required action by downstream users
@@ -84,7 +86,7 @@ Downstream repos should pin the framework intentionally:
 ## 4) Minimal Release Checklist (Maintainers)
 
 - [ ] Decide next version (SemVer)
-- [ ] Update release notes with changelog + upgrade notes
+- [ ] Update GitHub Release notes with changelog + upgrade notes
 - [ ] Tag release: `vX.Y.Z`
 - [ ] Create GitHub release with notes
 - [ ] Confirm downstream guidance remains valid
@@ -102,8 +104,8 @@ git pull --ff-only
 git tag vX.Y.Z
 git push origin vX.Y.Z
 
-# create release with notes
-gh release create vX.Y.Z --title "vX.Y.Z" --notes-file release-notes.md
+# create release with notes (GitHub Release is the source of truth)
+gh release create vX.Y.Z --title "vX.Y.Z" --notes "## Added\n- ...\n\n## Changed\n- ...\n\n## Fixed\n- ...\n\n## Upgrade Notes\n- ..."
 ```
 
 ---
