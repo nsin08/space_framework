@@ -88,6 +88,7 @@ Since this is the framework repository itself, additional constraints apply:
 - **No experimental features:** Only production-ready patterns belong here
 
 **Reference:** `20-rules/10-ai-agent-boundaries.md`, `20-rules/11-file-organization.md`
+**Labels:** `20-rules/12-label-taxonomy.md`
 
 ---
 
@@ -134,6 +135,7 @@ Orphan PR: ❌ Will be blocked by GitHub Actions
 - `state:idea`, `state:approved`, `state:ready`, `state:in-progress`, `state:in-review`, `state:done`, `state:released`
 - Moving issues by changing labels triggers validation
 - Invalid transitions are rejected by GitHub Actions
+ - Canonical label set: `20-rules/12-label-taxonomy.md`
 
 ---
 
