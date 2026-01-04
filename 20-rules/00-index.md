@@ -19,6 +19,7 @@
 | 09 | Versioning | [09-versioning.md](09-versioning.md) | Release workflow |
 | 10 | AI Agent Boundaries | [10-ai-agent-boundaries.md](10-ai-agent-boundaries.md) | Context scoping |
 | 11 | File Organization & Context Hygiene | [11-file-organization.md](11-file-organization.md) | GitHub Actions |
+| 12 | Label Taxonomy | [12-label-taxonomy.md](12-label-taxonomy.md) | GitHub Actions (partial) |
 
 ## Enforcement Philosophy
 

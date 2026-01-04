@@ -20,15 +20,22 @@ jobs:
             const issue = context.payload.issue || context.payload.pull_request;
             const labels = issue.labels.map(l => l.name);
             
+            // Canonical taxonomy reference
+            // See: 20-rules/12-label-taxonomy.md
+            
             // Valid label categories
             const validLabels = {
               type: [
-                'idea', 'epic', 'story', 'task', 'bug', 'feature', 'chore', 'docs', 'test', 'question',
-                'type:idea', 'type:epic', 'type:story', 'type:task', 'type:bug', 'type:feature', 'type:chore', 'type:docs', 'type:test', 'type:question'
+                'type:idea', 'type:epic', 'type:story', 'type:task', 'type:bug', 'type:question',
+                // Legacy aliases (supported for adoption/migration)
+                'idea', 'epic', 'story', 'task', 'bug', 'question',
+                // Optional non-canonical types (allowed but not required by this framework)
+                'type:feature', 'type:chore', 'type:docs', 'type:test', 'feature', 'chore', 'docs', 'test'
               ],
               state: [
-                'intake', 'spec-ready', 'in-progress', 'in-review', 'done', 'released',
-                'state:idea', 'state:approved', 'state:ready', 'state:in-progress', 'state:in-review', 'state:done', 'state:released', 'state:blocked', 'state:on-hold', 'state:rejected'
+                'state:idea', 'state:approved', 'state:ready', 'state:in-progress', 'state:in-review', 'state:done', 'state:released', 'state:blocked', 'state:on-hold', 'state:rejected',
+                // Legacy aliases (supported for adoption/migration)
+                'intake', 'spec-ready', 'in-progress', 'in-review', 'done', 'released'
               ],
               priority: ['priority-critical', 'priority-high', 'priority-medium', 'priority-low'],
               size: ['size-xs', 'size-s', 'size-m', 'size-l', 'size-xl'],

@@ -31,68 +31,68 @@
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    SDLC GOVERNANCE CONTROL PLANE                            │
-│                    "GitHub-first governed SDLC control plane"              │
+│                    "GitHub-first governed SDLC control plane"               │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
-│  ┌─────────────────────────────────────────────────────────────────────┐  │
-│  │                      PRESENTATION LAYER                              │  │
-│  │  ┌─────────────────────────────────────────────────────────────┐    │  │
-│  │  │ GitHub Issues │ GitHub PRs │ GitHub Projects │ GitHub Releases│    │  │
-│  │  │ (Work Items)  │ (Changes)  │ (Dashboards)    │ (Deployments)  │    │  │
-│  │  └─────────────────────────────────────────────────────────────┘    │  │
-│  │  WHY: Developers stay in GitHub. No new UI to learn. No friction.   │  │
-│  └─────────────────────────────────────────────────────────────────────┘  │
-│                                    ↕                                       │
-│  ┌─────────────────────────────────────────────────────────────────────┐  │
-│  │                      ENFORCEMENT LAYER (GATES)                       │  │
-│  │  ┌─────────────────────────────────────────────────────────────┐    │  │
-│  │  │ State Machine │ Approval Gates │ Merge Controls │ Security   │    │  │
-│  │  │ (Blocks skip) │ (Role-based)   │ (CODEOWNER)   │ (PenTest)   │    │  │
-│  │  └─────────────────────────────────────────────────────────────┘    │  │
-│  │  WHY: Prefer prevention where feasible; otherwise detect and prove. │  │
-│  └─────────────────────────────────────────────────────────────────────┘  │
-│                                    ↕                                       │
-│  ┌─────────────────────────────────────────────────────────────────────┐  │
-│  │                      AUDIT LAYER (EVIDENCE)                          │  │
-│  │  ┌─────────────────────────────────────────────────────────────┐    │  │
-│  │  │ Immutable Logs │ HMAC Signing │ Hash Chain │ Evidence Gen    │    │  │
-│  │  │ (Append-only)  │ (Tamper-proof)│ (Integrity)│ (One-click)    │    │  │
-│  │  └─────────────────────────────────────────────────────────────┘    │  │
-│  │  WHY: Auditors trust cryptographic proof. Databases can be edited.  │  │
-│  └─────────────────────────────────────────────────────────────────────┘  │
-│                                    ↕                                       │
-│  ┌─────────────────────────────────────────────────────────────────────┐  │
-│  │                      AI GOVERNANCE LAYER (FIRST MOVER)               │  │
-│  │  ┌─────────────────────────────────────────────────────────────┐    │  │
-│  │  │ Role Context │ Permission Bounds │ Agentic Workflows │ Spaces│    │  │
-│  │  │ (Scoped AI)  │ (No merge auth)   │ (Same rules)     │(Docs)  │    │  │
-│  │  └─────────────────────────────────────────────────────────────┘    │  │
-│  │  WHY: AI governance is early; design for controlled, auditable use. │  │
-│  └─────────────────────────────────────────────────────────────────────┘  │
-│                                    ↕                                       │
-│  ┌─────────────────────────────────────────────────────────────────────┐  │
-│  │                      AUTOMATION LAYER                                │  │
-│  │  GitHub Actions (Enforcement, Validation, Metrics, Deployment)       │  │
-│  │  ├── enforce-state-machine.yml   (Block invalid transitions)        │  │
-│  │  ├── enforce-artifact-linking.yml (Block orphan PRs)                │  │
-│  │  ├── enforce-approval-gates.yml   (Role-based authorization)        │  │
-│  │  ├── audit-logger.yml             (HMAC-signed immutable logs)      │  │
-│  │  ├── metrics-collector.yml        (Lead time, cycle time, velocity) │  │
-│  │  ├── security-gate.yml            (PenTest + scans)                 │  │
-│  │  └── compliance-reporter.yml      (One-click audit evidence)        │  │
-│  └─────────────────────────────────────────────────────────────────────┘  │
-│                                    ↕                                       │
-│  ┌─────────────────────────────────────────────────────────────────────┐  │
-│  │                      CONTEXT LAYER (AI CONTEXT HUB)                  │  │
-│  │  Copilot Spaces                                                      │  │
-│  │  ├── space_framework (Governance — distributed to all projects)     │  │
-│  │  └── space_project   (Project-specific — architecture, runbooks)    │  │
-│  └─────────────────────────────────────────────────────────────────────┘  │
-│                                    ↕                                       │
-│  ┌─────────────────────────────────────────────────────────────────────┐  │
-│  │                      PLATFORM LAYER (GITHUB)                         │  │
-│  │  Git Repository │ Branch Protection │ CODEOWNERS │ Signed Commits   │  │
-│  └─────────────────────────────────────────────────────────────────────┘  │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │                      PRESENTATION LAYER                             │    │
+│  │  ┌───────────────────────────────────────────────────────────────┐  │    │
+│  │  │ GitHub Issues │ GitHub PRs │ GitHub Projects │ GitHub Releases│  │    │
+│  │  │ (Work Items)  │ (Changes)  │ (Dashboards)    │ (Deployments)  │  │    │
+│  │  └───────────────────────────────────────────────────────────────┘  │    │
+│  │  WHY: Developers stay in GitHub. No new UI to learn. No friction.   │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                                    ↕                                        │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │                      ENFORCEMENT LAYER (GATES)                      │    │
+│  │  ┌─────────────────────────────────────────────────────────────┐    │    │
+│  │  │ State Machine │ Approval Gates │ Merge Controls │ Security  │    │    │
+│  │  │ (Blocks skip) │ (Role-based)   │ (CODEOWNER)   │ (PenTest)  │    │    │
+│  │  └─────────────────────────────────────────────────────────────┘    │    │
+│  │  WHY: Prefer prevention where feasible; otherwise detect and prove. │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                                    ↕                                        │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │                      AUDIT LAYER (EVIDENCE)                         │    │
+│  │  ┌─────────────────────────────────────────────────────────────┐    │    │
+│  │  │ Immutable Logs │ HMAC Signing  │ Hash Chain │ Evidence Gen  │    │    │
+│  │  │ (Append-only)  │ (Tamper-proof)│ (Integrity)│ (One-click)   │    │    │
+│  │  └─────────────────────────────────────────────────────────────┘    │    │
+│  │  WHY: Auditors trust cryptographic proof. Databases can be edited.  │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                                    ↕                                        │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │                      AI GOVERNANCE LAYER (FIRST MOVER)              │    │
+│  │  ┌──────────────────────────────────────────────────────────────┐   │    │
+│  │  │ Role Context │ Permission Bounds │ Agentic Workflows │ Spaces│   │    │
+│  │  │ (Scoped AI)  │ (No merge auth)   │ (Same rules)      │(Docs) │   │    │
+│  │  └──────────────────────────────────────────────────────────────┘   │    │
+│  │  WHY: AI governance is early; design for controlled, auditable use. │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                                    ↕                                        │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │                      AUTOMATION LAYER                               │    │
+│  │  GitHub Actions (Enforcement, Validation, Metrics, Deployment)      │    │
+│  │  ├── enforce-state-machine.yml   (Block invalid transitions)        │    │
+│  │  ├── enforce-artifact-linking.yml (Block orphan PRs)                │    │
+│  │  ├── enforce-approval-gates.yml   (Role-based authorization)        │    │
+│  │  ├── audit-logger.yml             (HMAC-signed immutable logs)      │    │
+│  │  ├── metrics-collector.yml        (Lead time, cycle time, velocity) │    │
+│  │  ├── security-gate.yml            (PenTest + scans)                 │    │
+│  │  └── compliance-reporter.yml      (One-click audit evidence)        │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                                    ↕                                        │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │                      CONTEXT LAYER (AI CONTEXT HUB)                 │    │
+│  │  Copilot Spaces                                                     │    │
+│  │  ├── space_framework (Governance — distributed to all projects)     │    │
+│  │  └── space_project   (Project-specific — architecture, runbooks)    │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
+│                                    ↕                                        │
+│  ┌─────────────────────────────────────────────────────────────────────┐    │
+│  │                      PLATFORM LAYER (GITHUB)                        │    │
+│  │  Git Repository │ Branch Protection │ CODEOWNERS │ Signed Commits   │    │
+│  └─────────────────────────────────────────────────────────────────────┘    │
 │                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -101,36 +101,36 @@
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────┐
-│                              GITHUB REPOSITORY                            │
+│                              GITHUB REPOSITORY                           │
 ├──────────────────────────────────────────────────────────────────────────┤
 │                                                                          │
-│  ┌────────────────┐  ┌────────────────┐  ┌────────────────┐            │
-│  │ .github/       │  │ spaces/        │  │ src/           │            │
-│  ├────────────────┤  ├────────────────┤  ├────────────────┤            │
-│  │ workflows/     │  │ space_framework│  │ (Project Code) │            │
-│  │ ├── enforce-*  │  │ ├── Quick_Start│  │                │            │
-│  │ ├── audit-*    │  │ ├── Rules/     │  └────────────────┘            │
-│  │ └── metrics-*  │  │ ├── Roles/     │                                │
-│  │                │  │ └── Templates/ │  ┌────────────────┐            │
-│  │ ISSUE_TEMPLATE │  │                │  │ docs/          │            │
-│  │ ├── idea.md    │  │ space_project/ │  ├────────────────┤            │
-│  │ ├── epic.md    │  │ ├── Arch/      │  │ (Project Docs) │            │
-│  │ ├── story.md   │  │ ├── Tech_Stack │  │                │            │
-│  │ └── pr.md      │  │ └── Runbooks/  │  └────────────────┘            │
-│  │                │  │                │                                │
-│  │ CODEOWNERS     │  └────────────────┘  ┌────────────────┐            │
-│  │ copilot-instr* │                      │ .audit/        │            │
-│  └────────────────┘                      ├────────────────┤            │
-│                                          │ transitions.log│            │
-│  ┌────────────────┐  ┌────────────────┐  │ approvals.log  │            │
-│  │ Branch         │  │ GitHub         │  │ merges.log     │            │
-│  │ Protection     │  │ Projects       │  └────────────────┘            │
-│  ├────────────────┤  ├────────────────┤                                │
-│  │ main (locked)  │  │ Kanban View    │                                │
-│  │ Require PR     │  │ Roadmap View   │                                │
-│  │ Require review │  │ Backlog View   │                                │
-│  │ CODEOWNER only │  │ Metrics View   │                                │
-│  └────────────────┘  └────────────────┘                                │
+│  ┌────────────────┐  ┌────────────────┐  ┌────────────────┐              │
+│  │ .github/       │  │ spaces/        │  │ src/           │              │
+│  ├────────────────┤  ├────────────────┤  ├────────────────┤              │
+│  │ workflows/     │  │ space_framework│  │ (Project Code) │              │
+│  │ ├── enforce-*  │  │ ├── Quick_Start│  │                │              │
+│  │ ├── audit-*    │  │ ├── Rules/     │  └────────────────┘              │
+│  │ └── metrics-*  │  │ ├── Roles/     │                                  │
+│  │                │  │ └── Templates/ │  ┌────────────────┐              │
+│  │ ISSUE_TEMPLATE │  │                │  │ docs/          │              │
+│  │ ├── idea.md    │  │ space_project/ │  ├────────────────┤              │
+│  │ ├── epic.md    │  │ ├── Arch/      │  │ (Project Docs) │              │
+│  │ ├── story.md   │  │ ├── Tech_Stack │  │                │              │
+│  │ └── pr.md      │  │ └── Runbooks/  │  └────────────────┘              │
+│  │                │  │                │                                  │
+│  │ CODEOWNERS     │  └────────────────┘  ┌────────────────┐              │
+│  │ copilot-instr* │                      │ .audit/        │              │
+│  └────────────────┘                      ├────────────────┤              │
+│                                          │ transitions.log│              │
+│  ┌────────────────┐  ┌────────────────┐  │ approvals.log  │              │
+│  │ Branch         │  │ GitHub         │  │ merges.log     │              │
+│  │ Protection     │  │ Projects       │  └────────────────┘              │
+│  ├────────────────┤  ├────────────────┤                                  │
+│  │ main (locked)  │  │ Kanban View    │                                  │
+│  │ Require PR     │  │ Roadmap View   │                                  │
+│  │ Require review │  │ Backlog View   │                                  │
+│  │ CODEOWNER only │  │ Metrics View   │                                  │
+│  └────────────────┘  └────────────────┘                                  │
 │                                                                          │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
@@ -146,36 +146,36 @@
 │                           WORKFLOW STATE MACHINE                            │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
-│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────────┐           │
+│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────────┐             │
 │  │   IDEA   │───▶│ APPROVED │───▶│  READY   │───▶│IN PROGRESS │           │
-│  │          │    │          │    │          │    │            │           │
-│  │ Client   │    │ Client + │    │ Architect│    │ PM assigns │           │
-│  │ submits  │    │ PO review│    │ validates│    │ IC starts  │           │
-│  └──────────┘    └──────────┘    └──────────┘    └────────────┘           │
-│       │               │               │               │                    │
-│       │               │               │               ▼                    │
-│       │               │               │         ┌────────────┐            │
-│       │               │               │         │ IN REVIEW  │            │
-│       │               │               │         │            │            │
-│       │               │               │         │ IC + Pen   │            │
-│       │               │               │         │ Tester     │            │
-│       │               │               │         └────────────┘            │
-│       │               │               │               │                    │
-│       ▼               ▼               ▼               ▼                    │
-│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────────┐           │
-│  │ REJECTED │    │ ON HOLD  │    │ BLOCKED  │    │    DONE    │           │
-│  │          │    │          │    │          │    │            │           │
-│  │ Terminal │    │ Paused   │    │ Waiting  │    │ Review     │           │
-│  │ state    │    │ state    │    │ state    │    │ complete   │           │
-│  └──────────┘    └──────────┘    └──────────┘    └────────────┘           │
-│                                                       │                    │
-│                                                       ▼                    │
-│                                                 ┌────────────┐            │
-│                                                 │  RELEASED  │            │
-│                                                 │            │            │
-│                                                 │ DevOps +   │            │
-│                                                 │ CODEOWNER  │            │
-│                                                 └────────────┘            │
+│  │          │    │          │    │          │    │            │             │
+│  │ Client   │    │ Client + │    │ Architect│    │ PM assigns │             │
+│  │ submits  │    │ PO review│    │ validates│    │ IC starts  │             │
+│  └──────────┘    └──────────┘    └──────────┘    └────────────┘             │
+│       │               │               │               │                     │
+│       │               │               │               ▼                     │
+│       │               │               │         ┌────────────┐              │
+│       │               │               │         │ IN REVIEW  │              │
+│       │               │               │         │            │              │
+│       │               │               │         │ IC + Pen   │              │
+│       │               │               │         │ Tester     │              │
+│       │               │               │         └────────────┘              │
+│       │               │               │               │                     │
+│       ▼               ▼               ▼               ▼                     │
+│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌────────────┐             │
+│  │ REJECTED │    │ ON HOLD  │    │ BLOCKED  │    │    DONE    │             │
+│  │          │    │          │    │          │    │            │             │
+│  │ Terminal │    │ Paused   │    │ Waiting  │    │ Review     │             │
+│  │ state    │    │ state    │    │ state    │    │ complete   │             │
+│  └──────────┘    └──────────┘    └──────────┘    └────────────┘             │
+│                                                       │                     │
+│                                                       ▼                     │
+│                                                 ┌────────────┐              │
+│                                                 │  RELEASED  │              │
+│                                                 │            │              │
+│                                                 │ DevOps +   │              │
+│                                                 │ CODEOWNER  │              │
+│                                                 └────────────┘              │
 │                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -230,38 +230,38 @@
 ├──────────────────────────────────────────────────────────────────────────┤
 │                                                                          │
 │  ┌─────────────┐                                                         │
-│  │    IDEA     │  (GitHub Issue - type:idea)                            │
-│  │  #100       │  Business need, success criteria                        │
+│  │    IDEA     │  (GitHub Issue - type:idea)                             │
+│  │  #100     │  Business need, success criteria                        │
 │  └──────┬──────┘                                                         │
 │         │ Parent: none                                                   │
 │         ▼                                                                │
 │  ┌─────────────┐                                                         │
-│  │    EPIC     │  (GitHub Issue - type:epic)                            │
-│  │  #101       │  Technical breakdown, architecture notes               │
-│  │             │  Parent: #100                                           │
+│  │    EPIC     │  (GitHub Issue - type:epic)                             │
+│  │  #101     │  Technical breakdown, architecture notes                │
+│  │             │  Parent: #100                                         │
 │  └──────┬──────┘                                                         │
 │         │                                                                │
 │    ┌────┴────┐                                                           │
 │    ▼         ▼                                                           │
-│  ┌─────────────┐  ┌─────────────┐                                       │
-│  │   STORY     │  │   STORY     │  (GitHub Issue - type:story)          │
-│  │  #102       │  │  #103       │  Testable acceptance criteria          │
-│  │             │  │             │  Parent: #101                          │
-│  └──────┬──────┘  └──────┬──────┘                                       │
+│  ┌─────────────┐  ┌─────────────┐                                        │
+│  │   STORY     │  │   STORY     │  (GitHub Issue - type:story)           │
+│  │  #102     │  │  #103     │  Testable acceptance criteria          │
+│  │             │  │             │  Parent: #101                        │
+│  └──────┬──────┘  └──────┬──────┘                                        │
 │         │                │                                               │
 │         ▼                ▼                                               │
-│  ┌─────────────┐  ┌─────────────┐                                       │
-│  │     PR      │  │     PR      │  (GitHub Pull Request)                │
-│  │  #104       │  │  #105       │  Closes #102, Closes #103             │
-│  │             │  │             │  Branch: feature/102-*, feature/103-* │
-│  └──────┬──────┘  └──────┬──────┘                                       │
+│  ┌─────────────┐  ┌─────────────┐                                        │
+│  │     PR      │  │     PR      │  (GitHub Pull Request)                 │
+│  │  #104     │  │  #105     │  Closes #102, Closes #103         │
+│  │             │  │             │  Branch: feature/102-*, feature/103-*  │
+│  └──────┬──────┘  └──────┬──────┘                                        │
 │         │                │                                               │
 │         └────────┬───────┘                                               │
 │                  ▼                                                       │
 │           ┌─────────────┐                                                │
-│           │   RELEASE   │  (GitHub Release)                             │
-│           │  v1.2.0     │  Tag, changelog, deployed artifacts           │
-│           │             │  References: #104, #105                        │
+│           │   RELEASE   │  (GitHub Release)                              │
+│           │  v1.2.0     │  Tag, changelog, deployed artifacts            │
+│           │             │  References: #104, #105                    │
 │           └─────────────┘                                                │
 │                                                                          │
 └──────────────────────────────────────────────────────────────────────────┘
@@ -291,22 +291,22 @@
 │  CODEOWNERS File (.github/CODEOWNERS)                                    │
 │  ────────────────────────────────────────────────────────────────────    │
 │  # Default owners for everything                                         │
-│  *                           @org/codeowners                            │
+│  *                           @org/codeowners                             │
 │                                                                          │
 │  # Security-sensitive files require PenTester                            │
-│  /src/auth/**                @org/codeowners @org/security              │
-│  /src/crypto/**              @org/codeowners @org/security              │
-│  *.pem                       @org/codeowners @org/security              │
-│  *.key                       @org/codeowners @org/security              │
+│  /src/auth/**                @org/codeowners @org/security               │
+│  /src/crypto/**              @org/codeowners @org/security               │
+│  *.pem                       @org/codeowners @org/security               │
+│  *.key                       @org/codeowners @org/security               │
 │                                                                          │
 │  # Infrastructure requires DevOps                                        │
-│  /infrastructure/**          @org/codeowners @org/devops                │
-│  /.github/workflows/**       @org/codeowners @org/devops                │
-│  Dockerfile                  @org/codeowners @org/devops                │
+│  /infrastructure/**          @org/codeowners @org/devops                 │
+│  /.github/workflows/**       @org/codeowners @org/devops                 │
+│  Dockerfile                  @org/codeowners @org/devops                 │
 │                                                                          │
 │  # Documentation can be broader                                          │
-│  /docs/**                    @org/codeowners @org/tech-leads            │
-│  /spaces/**                  @org/codeowners @org/tech-leads            │
+│  /docs/**                    @org/codeowners @org/tech-leads             │
+│  /spaces/**                  @org/codeowners @org/tech-leads             │
 │                                                                          │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
@@ -359,16 +359,16 @@ protection:
 │                                                                          │
 │  .audit/                                                                 │
 │  ├── transitions/                                                        │
-│  │   ├── 2026-01-01.jsonl     (Daily state transitions)                 │
-│  │   └── 2026-01-02.jsonl                                               │
+│  │   ├── 2026-01-01.jsonl     (Daily state transitions)                  │
+│  │   └── 2026-01-02.jsonl                                                │
 │  ├── approvals/                                                          │
-│  │   ├── 2026-01-01.jsonl     (Daily approval decisions)                │
-│  │   └── 2026-01-02.jsonl                                               │
+│  │   ├── 2026-01-01.jsonl     (Daily approval decisions)                 │
+│  │   └── 2026-01-02.jsonl                                                │
 │  ├── merges/                                                             │
-│  │   ├── 2026-01-01.jsonl     (Daily merge events)                      │
-│  │   └── 2026-01-02.jsonl                                               │
+│  │   ├── 2026-01-01.jsonl     (Daily merge events)                       │
+│  │   └── 2026-01-02.jsonl                                                │
 │  ├── releases/                                                           │
-│  │   └── v1.2.0.json          (Per-release audit record)                │
+│  │   └── v1.2.0.json          (Per-release audit record)                 │
 │  └── index.json               (Searchable index)                         │
 │                                                                          │
 └──────────────────────────────────────────────────────────────────────────┘

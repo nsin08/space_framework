@@ -39,29 +39,29 @@ The two-space architecture enables AI agents to operate within governed boundari
 │                    "AI Governance at Scale"                                 │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                             │
-│  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐  │
-│  │      space_framework            │  │       space_project             │  │
-│  │   (Reusable Governance)         │  │   (Project-Specific)            │  │
-│  ├─────────────────────────────────┤  ├─────────────────────────────────┤  │
-│  │                                 │  │                                 │  │
-│  │  • Workflow rules (ENFORCED)    │  │  • Project architecture        │  │
-│  │  • Role definitions             │  │  • Tech stack guides           │  │
-│  │  • State machine (NO SKIP)      │  │  • Local runbooks              │  │
-│  │  • DoR/DoD templates            │  │  • Domain patterns             │  │
-│  │  • Issue/PR templates           │  │  • External references         │  │
-│  │  • Quick start guides           │  │  • Team-specific context       │  │
-│  │  • Compliance standards         │  │  • Service documentation       │  │
-│  │                                 │  │                                 │  │
-│  │  Distribution: Submodule        │  │  Distribution: Per-project     │  │
-│  │  Updates: Governance team       │  │  Updates: Project team         │  │
-│  │  Audience: ALL agents           │  │  Audience: Project agents      │  │
-│  │                                 │  │                                 │  │
-│  │   AUTHORITATIVE               │  │   CONTEXTUAL                 │  │
-│  │  Rules cannot be overridden     │  │  Extends, never overrides      │  │
-│  │                                 │  │                                 │  │
-│  └─────────────────────────────────┘  └─────────────────────────────────┘  │
+│  ┌─────────────────────────────────┐  ┌─────────────────────────────────┐   │
+│  │      space_framework            │  │       space_project             │   │
+│  │   (Reusable Governance)         │  │   (Project-Specific)            │   │
+│  ├─────────────────────────────────┤  ├─────────────────────────────────┤   │
+│  │                                 │  │                                 │   │
+│  │  • Workflow rules (ENFORCED)    │  │  • Project architecture         │   │
+│  │  • Role definitions             │  │  • Tech stack guides            │   │
+│  │  • State machine (NO SKIP)      │  │  • Local runbooks               │   │
+│  │  • DoR/DoD templates            │  │  • Domain patterns              │   │
+│  │  • Issue/PR templates           │  │  • External references          │   │
+│  │  • Quick start guides           │  │  • Team-specific context        │   │
+│  │  • Compliance standards         │  │  • Service documentation        │   │
+│  │                                 │  │                                 │   │
+│  │  Distribution: Submodule        │  │  Distribution: Per-project      │   │
+│  │  Updates: Governance team       │  │  Updates: Project team          │   │
+│  │  Audience: ALL agents           │  │  Audience: Project agents       │   │
+│  │                                 │  │                                 │   │
+│  │   AUTHORITATIVE                 │  │   CONTEXTUAL                    │   │
+│  │  Rules cannot be overridden     │  │  Extends, never overrides       │   │
+│  │                                 │  │                                 │   │
+│  └─────────────────────────────────┘  └─────────────────────────────────┘   │
 │                                                                             │
-│  Agent Load Order: space_framework -> space_project                          │
+│  Agent Load Order: space_framework -> space_project                         │
 │  If conflict: space_framework wins (governance is authoritative)            │
 │                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
