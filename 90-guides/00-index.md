@@ -16,6 +16,7 @@
 | 08 | **End-to-End Demo (Phase A)** | [08-end-to-end-demo.md](08-end-to-end-demo.md) | **PMs, Tech Leads, Contributors** | **Walkthrough from Epic to Release using this repo as the demo target** |
 | 09 | **Release + Versioning (Phase A)** | [09-release-versioning.md](09-release-versioning.md) | **Maintainers, Tech Leads** | **SemVer, changelog, upgrade notes, and release checklist** |
 | 10 | **Installation Guide (Python)** | [04-project-initialization.md](04-project-initialization.md) | **DevOps, Tech Leads, PMs** | **Python 3.11 venv installation path for templates/workflows** |
+| 11 | **Go-To-Market + Viability** | [11-go-to-market-viability.md](11-go-to-market-viability.md) | **Founders, Product, Sales** | **Decision-grade market narrative, ICP, risks, and talk track** |
 
 ---
 
