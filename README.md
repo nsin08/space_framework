@@ -99,6 +99,21 @@ Idea → Approved → Ready → In Progress → In Review → Done → Released
 
 ---
 
-**Version:** 1.0.0  
-**Status:** Active Development  
+## Phase A: Ready for Adoption
+
+**Phase A v1.0.0-alpha** is complete and ready for downstream adoption.
+
+- **Lightweight governance:** Installation < 10 min
+- **Operational transparency:** GitHub Projects board recipe
+- **Quality gates:** CI workflows prevent documentation drift
+- **Day-to-day runbook:** PM operating manual
+
+See [PHASE-A-RELEASE-NOTES.md](PHASE-A-RELEASE-NOTES.md) for adoption instructions and [CHANGELOG.md](CHANGELOG.md) for full details.
+
+**Next:** Phase B (auditor-grade control plane with hard enforcement) — In Planning.
+
+---
+
+**Version:** 1.0.0-alpha (Phase A)  
+**Status:** Production Ready — Phase A Complete  
 **Proprietary:** All rights reserved.
