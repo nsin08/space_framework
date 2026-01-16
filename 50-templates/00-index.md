@@ -15,6 +15,7 @@
 | Pull Request | [05-pull-request.md](05-pull-request.md) | Code changes (PR body template) |
 | DoR Checklist | [05-dor-checklist.md](05-dor-checklist.md) | Ready validation |
 | DoD Checklist | [06-dod-checklist.md](06-dod-checklist.md) | Done validation |
+| Feature Request | [07-feature-request.md](07-feature-request.md) | User-submitted feature requests to PO |
 
 ## Usage
 
