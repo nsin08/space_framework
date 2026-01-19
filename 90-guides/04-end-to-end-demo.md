@@ -20,7 +20,7 @@ It is a documented walkthrough (lower friction) and uses this repository as the 
 - `gh` CLI authenticated for repo access: `gh auth status`
 - Local clone of this repo with a clean working tree
 - Canonical labels from Rule 12 are present (`type:*`, `state:*`)
-- Project board created (see `90-guides/06-project-boards.md`)
+- Project board created (see `90-guides/02-project-boards.md`)
 
 ---
 
@@ -263,4 +263,4 @@ python scripts/demo_cleanup.py
 
 ---
 
-**Related:** [Operating Manual](07-operating-manual.md) | [Project Boards](06-project-boards.md) | [Rule 12](../20-rules/12-label-taxonomy.md)
+**Related:** [Operating Manual](03-operating-manual.md) | [Project Boards](02-project-boards.md) | [Rule 12](../20-rules/12-label-taxonomy.md)

@@ -1,4 +1,6 @@
 # Context: Local-only task workspaces and reports (Rule 11)
+.context/temp/
+.context/issues/
 .context/tasks-*/
 .context/reports/
 

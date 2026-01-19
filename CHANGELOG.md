@@ -22,14 +22,14 @@ Phase A establishes a lightweight, turnkey governance framework focused on **eas
 - Canonical `type:*` and `state:*` label-driven views
 - Recommended fields and operating cadence (daily/weekly)
 - Failure modes documentation (multiple state labels, missing types, etc.)
-- **Deliverable:** [90-guides/06-project-boards.md](90-guides/06-project-boards.md)
+- **Deliverable:** [90-guides/02-project-boards.md](90-guides/02-project-boards.md)
 
 #### 2. Installation UX + Scripts (#4)
 - Downstream repo installation guide (< 10 min)
 - PowerShell installer script (idempotent, reusable)
 - Verification checklist (repo settings + workflow validation)
 - Target layout: `.github/ISSUE_TEMPLATE/`, `.github/workflows/`, `.github/pull_request_template.md`
-- **Deliverable:** [90-guides/04-project-initialization.md](90-guides/04-project-initialization.md)
+- **Deliverable:** [90-guides/01-framework-adoption.md](90-guides/01-framework-adoption.md)
 
 #### 3. Framework Quality Gates (#5)
 - Markdown lint workflow (enforces style consistency)
@@ -51,7 +51,7 @@ Phase A establishes a lightweight, turnkey governance framework focused on **eas
 - Work decomposition: Idea → Epic → Story flow
 - PR template usage and evidence expectations
 - Phase A "done" definition aligned to framework rules
-- **Deliverable:** [90-guides/07-operating-manual.md](90-guides/07-operating-manual.md)
+- **Deliverable:** [90-guides/03-operating-manual.md](90-guides/03-operating-manual.md)
 
 #### 6. End-to-End Demo Reference (#8)
 - Complete walkthrough scenario (small feature)
@@ -99,10 +99,10 @@ Phase A establishes a lightweight, turnkey governance framework focused on **eas
 #### For Downstream Projects
 
 1. **Pin this version:** Reference `space_framework@1.0.0-alpha` in your `.github/` or submodule
-2. **Run installer:** Use [90-guides/04-project-initialization.md](90-guides/04-project-initialization.md) setup script
+2. **Run installer:** Use [90-guides/01-framework-adoption.md](90-guides/01-framework-adoption.md) setup instructions
 3. **Verify:** Run checklist to confirm templates/workflows active
-4. **Configure board:** Follow [90-guides/06-project-boards.md](90-guides/06-project-boards.md)
-5. **Onboard team:** Reference [90-guides/07-operating-manual.md](90-guides/07-operating-manual.md)
+4. **Configure board:** Follow [90-guides/02-project-boards.md](90-guides/02-project-boards.md)
+5. **Onboard team:** Reference [90-guides/03-operating-manual.md](90-guides/03-operating-manual.md)
 
 #### For Framework Upgrades
 

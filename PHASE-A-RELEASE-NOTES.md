@@ -27,14 +27,14 @@ Phase A is the **lightweight governance foundation** of space_framework. It prov
 ### Quick Start (< 10 minutes)
 
 1. **Read the operating manual:**
-   - [90-guides/07-operating-manual.md](90-guides/07-operating-manual.md)
+   - [90-guides/03-operating-manual.md](90-guides/03-operating-manual.md)
 
 2. **Run the installer:**
-   - [90-guides/04-project-initialization.md](90-guides/04-project-initialization.md)
+   - [90-guides/01-framework-adoption.md](90-guides/01-framework-adoption.md)
    - Installs templates, workflows, and PR template into `.github/`
 
 3. **Set up your board:**
-   - [90-guides/06-project-boards.md](90-guides/06-project-boards.md)
+   - [90-guides/02-project-boards.md](90-guides/02-project-boards.md)
    - Create a GitHub Project with canonical label fields (< 15 min)
 
 4. **Verify:**
@@ -51,11 +51,11 @@ Phase A is the **lightweight governance foundation** of space_framework. It prov
 
 | Component | Location | Purpose |
 |-----------|----------|---------|
-| **Board Recipe** | [90-guides/06-project-boards.md](90-guides/06-project-boards.md) | GitHub Projects setup with field definitions and views |
-| **Installation UX** | [90-guides/04-project-initialization.md](90-guides/04-project-initialization.md) | Step-by-step guide + PowerShell installer script |
+| **Board Recipe** | [90-guides/02-project-boards.md](90-guides/02-project-boards.md) | GitHub Projects setup with field definitions and views |
+| **Installation UX** | [90-guides/01-framework-adoption.md](90-guides/01-framework-adoption.md) | Step-by-step guide for adopting templates/workflows |
 | **Quality Gates** | [70-enforcement/](70-enforcement/) | Markdown lint + link check workflows (fail broken internal links) |
 | **Label Taxonomy** | [20-rules/12-label-taxonomy.md](20-rules/12-label-taxonomy.md) | Canonical `type:*` and `state:*` definitions |
-| **Operating Manual** | [90-guides/07-operating-manual.md](90-guides/07-operating-manual.md) | Daily cadence, board usage, work decomposition, evidence practices |
+| **Operating Manual** | [90-guides/03-operating-manual.md](90-guides/03-operating-manual.md) | Daily cadence, board usage, work decomposition, evidence practices |
 | **Demo** | [60-examples/08-end-to-end-demo.md](60-examples/08-end-to-end-demo.md) | Complete walkthrough with evidence screenshots |
 | **Release Guide** | [90-guides/09-framework-release.md](90-guides/09-framework-release.md) | Versioning scheme, changelog format, upgrade paths |
 

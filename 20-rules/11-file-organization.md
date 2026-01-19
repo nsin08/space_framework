@@ -21,70 +21,75 @@ All files must be placed in designated directories. Temp files, context document
 | `*_test.go`, `*_spec.rb` | `tests/` | Language convention |
 
 **Blocked Patterns:**
-- ❌ Tests in project root
-- ❌ Tests scattered in source directories (except when language convention requires co-location)
+- ƒ?O Tests in project root
+- ƒ?O Tests scattered in source directories (except when language convention requires co-location)
 
 **Example:**
 ```
-✅ tests/unit/test_state_machine.py
-✅ tests/integration/test_workflow.py
-❌ test_validation.py (root)
-❌ src/test_helper.py (source dir)
+ƒo. tests/unit/test_state_machine.py
+ƒo. tests/integration/test_workflow.py
+ƒ?O test_validation.py (root)
+ƒ?O src/test_helper.py (source dir)
 ```
 
-### 2. Agent Workspace (.context/)
+### 2. Context Taxonomy (.context/)
 
-| Type | Location | Committed? | Purpose |
-|------|----------|------------|---------|
-| Agent temp files | `.context/tasks-{repo}-{issue}-{slug}__gh/` | ❌ No (git-ignored) | AI agent working directory |
-| Task artifacts | `.context/tasks-{repo}-{issue}-{slug}__gh/*` | ❌ No (git-ignored) | Plans, analyses, scratch work |
-| Reports | `.context/reports/` | ❌ No (git-ignored) | Generated analysis/metrics |
+| Category | Location | Committed? | What goes here |
+|----------|----------|------------|----------------|
+| **Temp (default for agent-created)** | `.context/temp/` | ƒ?O No (git-ignored) | Scratch work, one-offs, drafts, local logs |
+| **Issue workspaces** | `.context/issues/{repo}-{issue}-{slug}__gh/` | ƒ?O No (git-ignored) | PR bodies, issue snapshots, per-issue notes/drafts |
+| **Sprint** | `.context/sprint/` | ƒo. Yes | Sprint plans, retros, sprint notes |
+| **Project** | `.context/project/` | ƒo. Yes | Architecture, ADRs, meeting notes, runbooks |
+| **Reports** | `.context/reports/` | ƒ?O No (git-ignored) | Generated outputs (coverage, scans, metrics) |
 
-**Purpose:** Agents create isolated task workspaces to avoid cluttering the repo. All `.context/tasks-*` and `.context/reports/` are git-ignored.
+**Default rule:** Any file created by an agent starts in `.context/temp/` unless it is clearly an **issue**, **sprint**, or **project** artifact.
+
+**Legacy:** `.context/tasks-*` is deprecated (use `.context/issues/...`). Keep it only for backward compatibility.
 
 **Examples:**
 ```
-✅ .context/tasks-space-123-add-auth__gh/plan.md
-✅ .context/tasks-space-123-add-auth__gh/analysis.json
-✅ .context/reports/test-coverage-2024.html
-❌ .context/handoff.md (not a standard requirement)
-❌ .context/project.md (not a standard requirement)
-❌ .context/decisions/ (not a standard location - can be added per project)
+ƒo. .context/temp/debug_token.py
+ƒo. .context/issues/space-123-add-auth__gh/pr-body.md
+ƒo. .context/issues/space-123-add-auth__gh/analysis.json
+ƒo. .context/sprint/sprint-3/sprint_3_plan.md
+ƒo. .context/project/adr/0001-auth-tokens.md
+ƒo. .context/reports/test-coverage-2024.html
+ƒ?O .context/notes.md (unclassified; move to temp/project/sprint/issues)
 ```
 
 ### 3. Temporary & Debug Scripts
 
 | Type | Required Location | Lifetime | Purpose |
 |------|------------------|----------|---------|
-| Debug scripts | `.context/tasks-{id}-{slug}__gh/` | Delete after Story done | Issue-specific debugging |
-| Check scripts | `.context/tasks-{id}-{slug}__gh/` | Delete after Story done | One-off validation |
-| Test utilities | `.context/tasks-{id}-{slug}__gh/` | Delete after Story done | Temporary helpers |
+| Debug scripts | `.context/temp/` or `.context/issues/{...}__gh/` | Delete after Story done | Issue-specific debugging |
+| Check scripts | `.context/temp/` or `.context/issues/{...}__gh/` | Delete after Story done | One-off validation |
+| Test utilities | `.context/temp/` or `.context/issues/{...}__gh/` | Delete after Story done | Temporary helpers |
 
 **Blocked Patterns:**
-- ❌ `debug_*.py`, `check_*.py`, `temp_*.py` in project root
-- ❌ `scratch_*.sh`, `test_something.sh` in project root
+- ƒ?O `debug_*.py`, `check_*.py`, `temp_*.py` in project root
+- ƒ?O `scratch_*.sh`, `test_something.sh` in project root
 
 **Examples:**
 ```
-✅ .context/tasks-space-123-add-auth__gh/debug_token.py
-✅ .context/tasks-space-123-add-auth__gh/check_permissions.sh
-❌ check_keywords.py (root)
-❌ debug_validation.py (root)
-❌ temp_test.py (root)
+ƒo. .context/temp/check_permissions.sh
+ƒo. .context/issues/space-123-add-auth__gh/debug_token.py
+ƒ?O check_keywords.py (root)
+ƒ?O debug_validation.py (root)
+ƒ?O temp_test.py (root)
 ```
 
-### 4. Task Workspace Structure
+### 4. Issue Workspace Structure
 
-When working on a Story, create a dedicated workspace:
+When working on a specific issue/Story, create a dedicated **issue workspace**:
 
 ```
-.context/tasks-{repo-key}-{issue-number}-{slug}__gh/
-├── issue_{id}.md          # DO NOT EDIT (GitHub snapshot)
-├── issue_{id}.json        # Raw API response (optional)
-├── plan_{id}.json         # Implementation plan (agent updates)
-├── journal_{id}.ndjson    # Verification log (command + exit code)
-├── notes_{id}.md          # Working notes
-└── *.py, *.sh, *.js       # Temp scripts (delete after Story done)
+.context/issues/{repo-key}-{issue-number}-{slug}__gh/
+ƒ"oƒ"?ƒ"? issue_{id}.md          # DO NOT EDIT (GitHub snapshot)
+ƒ"oƒ"?ƒ"? issue_{id}.json        # Raw API response (optional)
+ƒ"oƒ"?ƒ"? plan_{id}.json         # Implementation plan (agent updates)
+ƒ"oƒ"?ƒ"? journal_{id}.ndjson    # Verification log (command + exit code)
+ƒ"oƒ"?ƒ"? notes_{id}.md          # Working notes
+ƒ""ƒ"?ƒ"? *.py, *.sh, *.js       # Temp scripts (delete after Story done)
 ```
 
 **Naming Convention:**
@@ -95,11 +100,11 @@ When working on a Story, create a dedicated workspace:
 
 **Example:**
 ```
-.context/tasks-space-framework-42-fix-state-machine__gh/
-├── issue_space-framework-42.md
-├── plan_space-framework-42.json
-├── journal_space-framework-42.ndjson
-└── debug_transitions.py
+.context/issues/space-framework-42-fix-state-machine__gh/
+ƒ"oƒ"?ƒ"? issue_space-framework-42.md
+ƒ"oƒ"?ƒ"? plan_space-framework-42.json
+ƒ"oƒ"?ƒ"? journal_space-framework-42.ndjson
+ƒ""ƒ"?ƒ"? debug_transitions.py
 ```
 
 ## Transition Rules (State-Aware)
@@ -107,55 +112,57 @@ When working on a Story, create a dedicated workspace:
 ### When Moving Story to `state:in-review` (Opening PR)
 
 **Required:**
-- ✅ All tests in `tests/` directory
-- ✅ No temp files in project root
-- ✅ Context documents in `.context/`
-- ✅ Task workspace exists if temp scripts were used
+- ƒo. All tests in `tests/` directory
+- ƒo. No temp files in project root
+- ƒo. Context documents classified into `.context/project/` or `.context/sprint/`
+- ƒo. Issue workspace exists if issue-specific artifacts were used
 
 **Blocked:**
-- ❌ `debug_*.py`, `check_*.py`, `temp_*.py` in root
-- ❌ Tests outside `tests/`
-- ❌ Reports/specs in root
+- ƒ?O `debug_*.py`, `check_*.py`, `temp_*.py` in root
+- ƒ?O Tests outside `tests/`
+- ƒ?O Reports/specs in root
 
 **Enforcement:** GitHub Actions (70-enforcement/17-file-organization.yml) validates on PR open.
 
 ### When Moving Story to `state:done` (Merging PR)
 
 **Required:**
-- ✅ Task workspace cleaned up OR
-- ✅ Relevant notes archived to `.context/project.md` or `.context/decisions/`
+- ƒo. Temp artifacts cleaned up OR
+- ƒo. Relevant notes promoted to `.context/project/` or `.context/sprint/`
 
-**Exception:** Task workspace can remain if Story spawns follow-up work.
+**Exception:** An issue workspace can remain if the Story spawns follow-up work.
 
 ## .gitignore Requirements
 
 The following MUST be in `.gitignore`:
 
 ```gitignore
-# Context: Local-only task workspaces and reports
-.context/tasks-*/
+# Context: Local-only temp, issue workspaces, and reports
+.context/temp/
+.context/issues/
+.context/tasks-*/   # legacy (deprecated)
 .context/reports/
 ```
 
 This ensures:
-- Task workspaces are local-only (not shared via Git)
+- Temp/issue workspaces are local-only (not shared via Git)
 - Generated reports are not committed
-- Temp scripts are not accidentally committed
+- Scratch artifacts are not accidentally committed
 
 ## Verification
 
 **Pre-PR Manual Check:**
 ```bash
 # List files that violate rules (run from repo root)
-git ls-files | grep -E '^(test_|.*_test\.py|debug_|check_|temp_)' | grep -v '^tests/'
-git ls-files | grep -E '^[^/]+_(REPORT|SPEC|DESIGN|ARCHITECTURE)\.md$'
+git ls-files | grep -E '^(test_|.*_test\\.py|debug_|check_|temp_)' | grep -v '^tests/'
+git ls-files | grep -E '^[^/]+_(REPORT|SPEC|DESIGN|ARCHITECTURE|DECISION)\\.md$'
 ```
 
 **GitHub Actions Check (Automated):**
 - Scans PR file changes
 - Rejects if temp files in wrong location
 - Rejects if tests not in `tests/`
-- Warns if context docs in root (can override with justification)
+- Warns if unclassified context docs are in root
 
 ## Exceptions
 
@@ -175,19 +182,19 @@ git ls-files | grep -E '^[^/]+_(REPORT|SPEC|DESIGN|ARCHITECTURE)\.md$'
 
 **For AI Agents:**
 - Clear rules on WHERE to write files
-- No guessing about temp file placement
-- Consistent context structure across projects
+- Default-safe location for drafts (`.context/temp/`)
+- Predictable classification (issue/sprint/project)
 
 **For Human Reviewers:**
 - Clean PRs without temp file pollution
 - Predictable file locations
-- Easy to find context and debug scripts
+- Clear separation: durable docs vs scratch
 
 **For Projects:**
 - Clean repository structure
-- Easy to clean up task artifacts
+- Easy cleanup of temp artifacts
 - Consistent across all issues/stories
 
 ---
 
-**Navigation:** [↑ Rules Index](00-index.md) | [← Rule 10](10-ai-agent-boundaries.md)
+**Navigation:** [ƒ+` Rules Index](00-index.md) | [ƒ+? Rule 10](10-ai-agent-boundaries.md)

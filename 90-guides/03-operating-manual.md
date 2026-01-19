@@ -103,7 +103,7 @@ See: `50-templates/05-pull-request.md` and Rule 03.
 - Use `state:blocked` and `state:on-hold` to surface impediments.
 - Labels are the source of truth; the board should reflect labels, not override them.
 
-See: `90-guides/06-project-boards.md`.
+See: `90-guides/02-project-boards.md`.
 
 ---
 
@@ -128,5 +128,5 @@ Phase A is considered complete when:
 
 ---
 
-**Related:** [Rule 01](../20-rules/01-state-machine.md) | [Rule 02](../20-rules/02-definition-of-ready.md) | [Rule 03](../20-rules/03-definition-of-done.md) | [Rule 04](../20-rules/04-artifact-linking.md) | [Rule 12](../20-rules/12-label-taxonomy.md) | [Project Boards](06-project-boards.md)
+**Related:** [Rule 01](../20-rules/01-state-machine.md) | [Rule 02](../20-rules/02-definition-of-ready.md) | [Rule 03](../20-rules/03-definition-of-done.md) | [Rule 04](../20-rules/04-artifact-linking.md) | [Rule 12](../20-rules/12-label-taxonomy.md) | [Project Boards](02-project-boards.md)
 

@@ -35,7 +35,7 @@ def main() -> int:
 
     source_templates = source_root / "50-templates"
     source_workflows = source_root / "70-enforcement"
-    source_copilot = source_root / "COPILOT-INSTRUCTIONS-TEMPLATE-V2.md"
+    source_copilot = source_root / "COPILOT-INSTRUCTIONS-TEMPLATE.md"
 
     target_github = repo_root / ".github"
     target_issue_templates = target_github / "ISSUE_TEMPLATE"

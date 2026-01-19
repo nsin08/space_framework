@@ -1,4 +1,4 @@
-# Guide: Project Boards + Operating Cadence (Phase A)
+# Guide: Project Boards + Cadence (Phase A)
 
 **Purpose:** Provide a minimal, tokenless GitHub Projects (v2) setup and operating cadence for SDLC + project management  
 **Audience:** Project Managers, Tech Leads, Team Leads  
@@ -154,4 +154,4 @@ gh project link <project-number> --owner <org-or-user> --repo <owner>/<repo>
 
 ---
 
-**Related:** [Rule 01](../20-rules/01-state-machine.md) | [Rule 12](../20-rules/12-label-taxonomy.md) | [Project Initialization](04-project-initialization.md)
+**Related:** [Rule 01](../20-rules/01-state-machine.md) | [Rule 12](../20-rules/12-label-taxonomy.md) | [Framework Adoption](01-framework-adoption.md)
