@@ -25,13 +25,20 @@ Every state transition requires approval from an authorized role. Role verificat
 
 ## PR Approval Requirements
 
-### Standard PRs
+### Standard PRs (by target branch)
 
-| Requirement | Minimum |
-|-------------|--------|
-| Reviewers | 1 reviewer + CODEOWNER |
-| Stale reviews | Dismissed on push |
-| Branch protection | Required |
+| Target branch | Approvals | Notes |
+|--------------|----------:|------|
+| `develop` | 1 | Dismiss stale approvals; require CI checks |
+| `main` | 2 | No self-approval; require CI checks (build/tests/lint/security) |
+| `release/*` | 2 | Stabilization gate; full test suite |
+| `hotfix/*` | 1 | Emergency path; incident-only |
+
+**All protected branches:**
+- Require PRs before merging
+- Dismiss stale approvals
+- Require branch up to date
+- Require CODEOWNER reviews (recommended)
 
 ### Security-Sensitive PRs
 
@@ -107,7 +114,7 @@ jobs:
 
 | Restriction | Enforcement |
 |-------------|-------------|
-| IC cannot approve own PR | GitHub blocks |
+| IC cannot approve own PR | Enforced by workflow + branch protection |
 | IC cannot merge own PR | CODEOWNER must merge |
 | CODEOWNER cannot be IC for same Story | Automation blocks |
 | Client cannot mark own Idea as Approved | Automation blocks |

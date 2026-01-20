@@ -64,26 +64,59 @@ src/auth/** @org/security-team @org/codeowners
 
 ## Branch Protection Configuration
 
-```yaml
-# Settings > Branches > main
-protection_rules:
-  require_pull_request:
-    required_approving_review_count: 1
-    require_code_owner_reviews: true  # CRITICAL
-    dismiss_stale_reviews: true
-    require_last_push_approval: false
-  
-  require_status_checks:
-    strict: true
-    contexts:
-      - "tests"
-      - "lint"
-      - "security-scan"
-  
-  restrictions:
-    users: []  # No direct push
-    teams: []
-```
+These map directly to GitHub Branch Protection / Rulesets.
+
+**Override/bypass:** repo owner (`@nsin08`) only.
+
+### main (production)
+- Block direct pushes: ✅
+- Block force pushes + deletions: ✅
+- Require PR before merging: ✅
+- Required approvals: ✅ `2` (no self-approval)
+- Require CODEOWNER reviews: ✅
+- Dismiss stale approvals: ✅
+- Require branch up to date: ✅
+- Required status checks: ✅ `build`, `tests`, `lint`, `security`
+- Restrict who can push: ✅ maintainers only
+- Require linear history: ✅
+
+### develop (integration)
+- Block direct pushes: ✅
+- Block force pushes: ✅
+- Require PR before merging: ✅
+- Required approvals: ✅ `1`
+- Dismiss stale approvals: ✅
+- Require branch up to date: ✅
+- Required status checks: ✅ `build`, `unit`, `lint`
+- Restrict who can push: ✅ maintainers/seniors only
+
+### release/* (stabilization)
+- Block direct pushes: ✅
+- Block force pushes + deletions: ✅
+- Require PR before merging: ✅
+- Required approvals: ✅ `2`
+- Dismiss stale approvals: ✅
+- Require branch up to date: ✅
+- Required status checks: ✅ full test suite
+- Restrict who can push: ✅ release managers only
+
+### hotfix/* (emergency)
+- Block direct pushes: ✅ (break-glass only)
+- Block force pushes: ✅
+- Require PR before merging: ✅
+- Required approvals: ✅ `1` (incident only)
+- Require branch up to date: ✅
+- Required status checks: ✅ `build`, `tests`
+- Restrict who can push: ✅ maintainers only
+
+### feature/* (dev branches)
+- No protection (direct pushes + force pushes allowed)
+- All merges go via PR into `develop` (process rule)
+
+**Merge method (repo setting; not branch protection):**
+- Allow merge commits: ❌
+- Allow squash merging: ✅
+- Allow rebase merging: ✅
 
 ## Why This Matters
 

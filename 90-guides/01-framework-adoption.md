@@ -123,6 +123,7 @@ INPUTS (fill in):
    - `04-task.md`
    - `05-dor-checklist.md`
    - `06-dod-checklist.md`
+   - `07-feature-request.md`
 
 6) CREATE PR template:
    - `.github/pull_request_template.md` copied from `50-templates/05-pull-request.md`
@@ -179,3 +180,69 @@ In the target repo:
 - Confirm the PR cannot merge without required reviews and checks (branch protection).
 - Confirm file-placement rules are enforced by `17-file-organization.yml` and Rule 11.
 
+---
+
+## Branch Protection Rules (Checkbox Mapping)
+
+These map to GitHub branch protection / ruleset options. Use bypass/override for `@nsin08` only.
+
+**Global**
+- **Bypass list / override actors:** `@nsin08` only
+
+**main (production)**
+- Block force pushes: ✅
+- Block deletions: ✅
+- Require PR before merging: ✅
+- Required approvals: ✅ `2`
+- Require review from CODEOWNERS: ✅
+- Dismiss stale approvals: ✅
+- Require branches to be up to date before merging: ✅
+- Require status checks: ✅ `build`, `tests`, `lint`, `security`
+- Restrict who can push: ✅ maintainers only
+- Allow merge queue: optional
+- Require linear history (no merge commits): ✅
+
+**develop (integration)**
+- Block force pushes: ✅
+- Block deletions: optional
+- Require PR before merging: ✅
+- Required approvals: ✅ `1`
+- Require review from CODEOWNERS: optional
+- Dismiss stale approvals: ✅
+- Require branches to be up to date before merging: ✅
+- Require status checks: ✅ `build`, `unit`, `lint`
+- Restrict who can push: ✅ maintainers/seniors
+- Require linear history: optional
+
+**release/* (stabilization)**
+- Block force pushes: ✅
+- Block deletions: ✅
+- Require PR before merging: ✅
+- Required approvals: ✅ `2`
+- Require review from CODEOWNERS: optional
+- Dismiss stale approvals: ✅
+- Require branches to be up to date before merging: ✅
+- Require status checks: ✅ full test suite
+- Restrict who can push: ✅ release managers only
+- Require linear history: optional
+
+**hotfix/* (emergency)**
+- Block force pushes: ✅
+- Block deletions: ✅
+- Require PR before merging: ✅
+- Required approvals: ✅ `1` (incident only)
+- Require branches to be up to date before merging: ✅
+- Require status checks: ✅ `build`, `tests`
+- Restrict who can push: ✅ maintainers only
+- **Process rule:** back-merge to `develop` is mandatory
+
+**feature/* (dev branches)**
+- Direct pushes allowed: ✅
+- Force push allowed: ✅
+- No protections on feature branches: ✅
+- **Process rule:** all merges go via PR into `develop`
+
+**Merge method (repo setting; not branch protection)**
+- Allow merge commits: ❌
+- Allow squash merging: ✅
+- Allow rebase merging: ✅

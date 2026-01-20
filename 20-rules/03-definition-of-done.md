@@ -111,19 +111,13 @@ Closes #45
 
 ### Branch Protection Rules
 
-```yaml
-required_pull_request_reviews:
-  required_approving_review_count: 1
-  require_code_owner_reviews: true
-  dismiss_stale_reviews: true
+Branch protection is REQUIRED to enforce DoD.
 
-required_status_checks:
-  strict: true
-  contexts:
-    - "tests"
-    - "lint"
-    - "security-scan"
-```
+- **Required approvals:** per **Rule 06** (main: 2, develop: 1, release/*: 2, hotfix/*: 1; no self-approval)
+- **Require CODEOWNER reviews:** enabled
+- **Dismiss stale approvals:** enabled
+- **Require branch up to date:** enabled
+- **Required status checks:** project CI (`build/tests/lint/security`) + governance checks (e.g., PR validation, file organization)
 
 ### Automation Check
 
