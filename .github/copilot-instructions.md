@@ -6,6 +6,33 @@
 
 ---
 
+## Environment Awareness (Reduce Retries)
+
+You MUST adapt commands to the user's actual environment instead of guessing.
+
+### 1) Preflight (run once per session before GitHub/Git)
+
+- Detect shell + OS and stick to that syntax for the rest of the session.
+  - If PowerShell: do NOT output bash syntax (`||`, `export`, `grep`, `$VAR`).
+  - If bash/zsh: do NOT output PowerShell syntax (`Get-ChildItem`, `$env:VAR`, `;` chains with PowerShell cmdlets).
+- Detect tool availability and auth before attempting actions:
+  - `git` present? (`git --version`)
+  - `gh` present? (`gh --version`)
+  - If you are about to create Issues/PRs/labels: `gh auth status` (if not authenticated, STOP and ask the user to authenticate; do not try alternate approaches).
+
+### 2) GitHub Tooling Policy
+
+- Prefer `gh` for all GitHub operations (issues/PRs/labels).
+- Use GitHub MCP only if the user explicitly asks to use it (and only after a capability check confirms it is available).
+- Do not “try multiple approaches” for the same action. If `gh` fails, surface the error and ask for the missing permission/auth/inputs.
+
+### 3) Branch Safety
+
+- Do not push directly to protected branches (e.g., `main`, `develop`, `release/*`) unless the user explicitly requests it.
+- Prefer feature branches and PR-based changes; branch protection should enforce the policy server-side, but you should still avoid generating commands that will predictably fail.
+
+---
+
 ## Load Order (Required)
 
 1. `10-roles/00-shared-context.md` (response format + hard constraints)
