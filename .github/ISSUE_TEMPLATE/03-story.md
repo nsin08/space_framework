@@ -1,8 +1,23 @@
 ---
-name: "📖 Story"
+name: '📖 Story'
 about: Implementable unit of work linked to an Epic
-labels: ["type:story"]
+labels: ['type:story']
 ---
+
+<!--
+📋 WORKFLOW STATES:
+This Story will flow through: Idea → Approved → Ready → In Progress → In Review → Done → Released
+
+👥 KEY TRANSITIONS:
+- Client/PO/EM/Architect → Adds `state:approved` to greenlight
+- Architect → Validates feasibility, adds `state:ready`
+- PM → Assigns IC when ready for development
+- IC → Opens PR with "Closes #<id>" → Auto-transitions to `state:in-review`
+- CODEOWNER → Merges PR → Auto-transitions to `state:done`
+- DevOps → Deploys, adds `state:released`
+
+See: 20-rules/13-github-workflow.md
+-->
 
 # 📖 Story: [Title]
 
@@ -16,25 +31,25 @@ Parent: #<!-- epic-id -->
 
 <!-- Specific, testable criteria. Each must be verifiable. -->
 
-1. [ ] 
-2. [ ] 
-3. [ ] 
+1. [ ]
+2. [ ]
+3. [ ]
 
 ## Success Criteria
 
 <!-- How will we verify each acceptance criterion? -->
 
-| Criterion | Test Approach | Evidence Location |
-|-----------|---------------|------------------|
-| Criterion 1 | | |
-| Criterion 2 | | |
+| Criterion   | Test Approach | Evidence Location |
+| ----------- | ------------- | ----------------- |
+| Criterion 1 |               |                   |
+| Criterion 2 |               |                   |
 
 ## Non-Goals (Out of Scope)
 
 <!-- What is explicitly NOT included in this story -->
 
-- 
-- 
+-
+-
 
 ## Technical Notes
 
@@ -50,15 +65,15 @@ Parent: #<!-- epic-id -->
 
 <!-- How will this be tested? -->
 
-- Unit tests: 
-- Integration tests: 
-- Manual tests: 
+- Unit tests:
+- Integration tests:
+- Manual tests:
 
 ## Estimate
 
 <!-- Story points or time -->
 
-Points: 
+Points:
 
 ## Definition of Ready Checklist
 
