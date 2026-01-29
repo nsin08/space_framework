@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **1:1 PR-Issue linking:** Enforcement of exactly one `Closes #<id>` per PR
 - **Multi-role idea initiation:** Client, PO, EM, or Architect can create ideas
 - **Multi-role approval:** Client, PO, EM, or Architect can approve ideas (add `state:approved`)
+- **Collaborative grooming:** PO or Architect can transition `approved → ready` (business + technical validation)
 - **Engineering Manager (EM) role:** Added to workflow for technical debt/refactoring initiatives
 - **Enforcement Workflow 18:** `70-enforcement/18-github-workflow.yml` implements all automation
 - **Migration Guide:** `90-guides/04-github-workflow-migration.md` for existing projects
@@ -26,7 +27,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Rule 01: State Machine** — Approval transition (`Idea → Approved`) now authorized by Client, PO, EM, or Architect (previously Client only)
+#### BREAKING CHANGE: Collaborative Model (Issue #29 Refinement)
+
+- **Rule 01: State Machine**
+  - `Approved → Ready` transition now authorized by **PO or Architect** (previously Architect only)
+  - `In Review → Done` transition now authorized by **Reviewer or CODEOWNER** (previously CODEOWNER only)
+  - **Rationale:** Aligns with industry practice (Jira, GitHub, Azure DevOps) where grooming is collaborative and QA/Reviewer can merge
+- **Rule 06: Merge Authority**
+  - **Title changed:** "CODEOWNER Merge Only" → "Reviewer & CODEOWNER Merge Authority"
+  - **Previous:** Only CODEOWNER could merge PRs
+  - **Now:** Reviewer OR CODEOWNER can merge after required approvals
+  - **CODEOWNER approval still required** (enforced by branch protection), but merge action can be performed by either role
+  - **Benefit:** Balances quality control with team velocity; removes CODEOWNER bottleneck
+- **Rule 13: GitHub Workflow Integration**
+  - Transition table updated to reflect PO/Architect grooming collaboration
+  - PR lifecycle updated: "Reviewer or CODEOWNER eligible to merge"
+  - Assignment rules: `state:approved` assignee can be "PO or Architect"
 - **90-guides/01-framework-adoption.md** — Added Rule 13 setup instructions (CODEOWNERS, branch protection, GitHub Project configuration)
 - **90-guides/03-operating-manual.md** — Added role-specific daily workflows implementing Rule 13
 
@@ -35,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Deliverables:** Rule 13 (445 lines), Enforcement 18 (410 lines), Migration Guide (560 lines)
 - **Automation:** 6 workflow jobs (label enforcement, state transitions, PR validation, auto-routing, notifications)
 - **Integration:** Seamless integration with existing Rules 01, 04, 06, 07, 12
+- **Migration Impact:** Repos using strict CODEOWNER-only merge must update branch protection settings
 
 ---
 

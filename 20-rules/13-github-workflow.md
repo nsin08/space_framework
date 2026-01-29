@@ -61,23 +61,23 @@ All state transitions happen by changing the `state:*` label on the Issue.
 | Current State       | Action               | New State           | Triggered By                            | GitHub Automation              |
 | ------------------- | -------------------- | ------------------- | --------------------------------------- | ------------------------------ |
 | `state:idea`        | Stakeholder approves | `state:approved`    | Client, PO, EM, or Architect adds label | Auto-comment with next steps   |
-| `state:approved`    | Architect validates  | `state:ready`       | Architect adds label                    | Auto-notify PM for assignment  |
+| `state:approved`    | PO/Arch validate     | `state:ready`       | PO or Architect adds label              | Auto-notify PM for assignment  |
 | `state:ready`       | PM assigns IC        | `state:in-progress` | Assignment event                        | Auto-create branch protection  |
 | `state:in-progress` | IC opens PR          | `state:in-review`   | PR linked to Issue                      | Auto-assign reviewers          |
-| `state:in-review`   | CODEOWNER merges     | `state:done`        | PR merge event                          | Auto-update label, close Issue |
+| `state:in-review`   | Reviewer/CO merges   | `state:done`        | PR merge event                          | Auto-update label, close Issue |
 | `state:done`        | DevOps deploys       | `state:released`    | Manual label change                     | Auto-comment with release info |
 
 ### Assignment Rules
 
-| State               | Assignee          | Meaning                    |
-| ------------------- | ----------------- | -------------------------- |
-| `state:idea`        | Client, PO, or EM | Originator of the idea     |
-| `state:approved`    | Architect         | Validating feasibility     |
-| `state:ready`       | PM                | Responsible for assignment |
-| `state:in-progress` | IC (Implementer)  | Building the solution      |
-| `state:in-review`   | IC (author)       | Responding to feedback     |
-| `state:done`        | DevOps            | Deploying to production    |
-| `state:released`    | Unassigned        | Terminal state             |
+| State               | Assignee          | Meaning                         |
+| ------------------- | ----------------- | ------------------------------- |
+| `state:idea`        | Client, PO, or EM | Originator of the idea          |
+| `state:approved`    | PO or Architect   | Grooming/validating feasibility |
+| `state:ready`       | PM                | Responsible for assignment      |
+| `state:in-progress` | IC (Implementer)  | Building the solution           |
+| `state:in-review`   | IC (author)       | Responding to feedback          |
+| `state:done`        | DevOps            | Deploying to production         |
+| `state:released`    | Unassigned        | Terminal state                  |
 
 **Rule:** Issue assignee reflects **current responsible party**, not entire team.
 
@@ -177,8 +177,8 @@ CODEOWNERS file maps paths to GitHub users/teams:
 3. CI runs (tests, linting, security scans)
 4. Reviewers approve or request changes
    - If changes requested → IC updates PR, reviewers re-review
-5. All approvals obtained + CI green → CODEOWNER eligible to merge
-6. CODEOWNER merges → Auto-transition Issue to state:done
+5. All approvals obtained + CI green → Reviewer or CODEOWNER eligible to merge
+6. Reviewer/CODEOWNER merges → Auto-transition Issue to state:done
 7. Branch auto-deleted
 ```
 

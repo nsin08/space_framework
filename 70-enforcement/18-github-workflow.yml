@@ -1,8 +1,9 @@
 # GitHub Workflow Integration - Enforce Rule 13
 # Reference: 20-rules/13-github-workflow.md
 # Enforces: PR routing, state transitions, label compliance, issue-PR linking
+# Collaborative Model: PO/Architect grooming, Reviewer/CODEOWNER merge authority
 
-name: "GitHub: Workflow Integration"
+name: 'GitHub: Workflow Integration'
 
 on:
   issues:
@@ -32,14 +33,14 @@ jobs:
           script: |
             const issue = context.payload.issue;
             const labels = issue.labels.map(l => l.name);
-            
+
             // Check type:* labels
             const typeLabels = labels.filter(l => l.startsWith('type:'));
             const stateLabels = labels.filter(l => l.startsWith('state:'));
-            
+
             let hasError = false;
             let message = [];
-            
+
             // Validate exactly one type label
             if (typeLabels.length === 0) {
               message.push('❌ Issue must have exactly one `type:*` label (idea/epic/story/task)');
@@ -50,7 +51,7 @@ jobs:
             } else {
               message.push(`✅ Type: ${typeLabels[0]}`);
             }
-            
+
             // Validate exactly one state label
             if (stateLabels.length === 0) {
               message.push('⚠️  Issue should have a `state:*` label. Defaulting to `state:idea`');
@@ -68,7 +69,7 @@ jobs:
             } else {
               message.push(`✅ State: ${stateLabels[0]}`);
             }
-            
+
             // Post comment if errors
             if (hasError) {
               await github.rest.issues.createComment({
@@ -98,33 +99,33 @@ jobs:
             const pr = context.payload.pull_request;
             const body = pr.body || '';
             const title = pr.title;
-            
+
             // Extract issue number from "Closes #123" pattern
             const closesPattern = /^\s*(closes|close|fix|fixes|fixed|resolve|resolves|resolved)[:\s]+#(\d+)/mi;
             const matchBody = body.match(closesPattern);
             const matchTitle = title.match(closesPattern);
             const match = matchBody || matchTitle;
-            
+
             if (!match) {
               console.log('⚠️  No linked issue found. Skipping state transition.');
               return;
             }
-            
+
             const issueNumber = parseInt(match[2]);
             console.log(`📋 Found linked issue: #${issueNumber}`);
-            
+
             // Get current issue state
             const issue = await github.rest.issues.get({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issueNumber
             });
-            
+
             const labels = issue.data.labels.map(l => l.name);
             const currentState = labels.find(l => l.startsWith('state:'));
-            
+
             console.log(`Current state: ${currentState}`);
-            
+
             // Only transition if currently in-progress
             if (currentState === 'state:in-progress') {
               // Remove old state label
@@ -168,29 +169,29 @@ jobs:
             const pr = context.payload.pull_request;
             const body = pr.body || '';
             const title = pr.title;
-            
+
             // Extract issue number
             const closesPattern = /^\s*(closes|close|fix|fixes|fixed|resolve|resolves|resolved)[:\s]+#(\d+)/mi;
             const match = (body.match(closesPattern) || title.match(closesPattern));
-            
+
             if (!match) {
               console.log('⚠️  No linked issue found. Skipping state transition.');
               return;
             }
-            
+
             const issueNumber = parseInt(match[2]);
             console.log(`📋 Found linked issue: #${issueNumber}`);
-            
+
             // Get current issue
             const issue = await github.rest.issues.get({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issueNumber
             });
-            
+
             const labels = issue.data.labels.map(l => l.name);
             const currentState = labels.find(l => l.startsWith('state:'));
-            
+
             // Remove old state label
             if (currentState) {
               await github.rest.issues.removeLabel({
@@ -200,7 +201,7 @@ jobs:
                 name: currentState
               }).catch(() => {});
             }
-            
+
             // Add done state
             await github.rest.issues.addLabels({
               owner: context.repo.owner,
@@ -208,15 +209,15 @@ jobs:
               issue_number: issueNumber,
               labels: ['state:done']
             });
-            
+
             // Add comment
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issueNumber,
-              body: `✅ **State Transition:** \`in-review\` → \`done\`\n\nPR #${pr.number} merged by @${pr.merged_by.login}\n\n**Next Steps:**\n- DevOps: Deploy to production\n- Update to \`state:released\` after deployment\n- Document release in CHANGELOG`
+              body: `✅ **State Transition:** \`in-review\` → \`done\`\n\nPR #${pr.number} merged by @${pr.merged_by.login}\n\n**Next Steps:**\n- DevOps: Deploy to production\n- Update to \`state:released\` after deployment\n- Document release in CHANGELOG\n\n**Note:** Merge authority granted to Reviewer or CODEOWNER per Rule 06.`
             });
-            
+
             console.log(`✅ Transitioned issue #${issueNumber} to state:done`);
 
   # ============================================================================
@@ -231,29 +232,29 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-      
+
       - name: Assign reviewers based on rules
         uses: actions/github-script@v7
         with:
           script: |
             const pr = context.payload.pull_request;
             const prAuthor = pr.user.login;
-            
+
             console.log(`🔍 Auto-assigning reviewers for PR #${pr.number} by @${prAuthor}`);
-            
+
             // Get changed files
             const files = await github.rest.pulls.listFiles({
               owner: context.repo.owner,
               repo: context.repo.repo,
               pull_number: pr.number
             });
-            
+
             const changedFiles = files.data.map(f => f.filename);
             console.log(`📁 Changed files: ${changedFiles.join(', ')}`);
-            
+
             // Define reviewer mapping (customize per your team)
             const reviewers = new Set();
-            
+
             // 1. Check for security-sensitive paths
             const securityPaths = [
               '.github/',
@@ -264,32 +265,33 @@ jobs:
               'secret',
               'credential'
             ];
-            
+
             const hasSecurityFiles = changedFiles.some(f => 
               securityPaths.some(p => f.includes(p))
             );
-            
+
             if (hasSecurityFiles) {
               console.log('🔐 Security-sensitive files detected');
               // Add pentester reviewer here if configured
               // reviewers.add('pentester-username');
             }
-            
+
             // 2. Always add architect for technical review (advisory)
             // reviewers.add('architect-username');
-            
-            // 3. Add default reviewer (required approval)
+
+            // 3. Add default reviewer (required approval, merge authority)
             // reviewers.add('reviewer-username');
-            
-            // 4. Add CODEOWNER (merge authority) - determined by CODEOWNERS file
-            // This is typically handled by branch protection, but can be explicit
-            
+
+            // 4. CODEOWNER also has merge authority - determined by CODEOWNERS file
+            // CODEOWNER approval typically enforced by branch protection
+            // Either Reviewer OR CODEOWNER can merge after required approvals
+
             // Remove PR author from reviewers (can't review own PR)
             reviewers.delete(prAuthor);
-            
+
             // Convert to array
             const reviewerArray = Array.from(reviewers).filter(r => r);
-            
+
             if (reviewerArray.length > 0) {
               try {
                 await github.rest.pulls.requestReviewers({
@@ -306,7 +308,7 @@ jobs:
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   issue_number: pr.number,
-                  body: `🤖 **Auto-Assigned Reviewers**\n\n${reviewerArray.map(r => `- @${r}`).join('\n')}\n\n**Review Requirements:**\n- ✅ Architect: Advisory (non-blocking)\n- ✅ Reviewer: Required approval\n${hasSecurityFiles ? '- ✅ PenTester: Required (security-sensitive files)\n' : ''}- ✅ CODEOWNER: Final approval + merge authority\n\nSee: [Rule 13 - PR Review Routing](../blob/main/20-rules/13-github-workflow.md)`
+                  body: `🤖 **Auto-Assigned Reviewers**\n\n${reviewerArray.map(r => `- @${r}`).join('\n')}\n\n**Review Requirements:**\n- ✅ Architect: Advisory (non-blocking)\n- ✅ Reviewer: Required approval + merge authority\n${hasSecurityFiles ? '- ✅ PenTester: Required (security-sensitive files)\n' : ''}- ✅ CODEOWNER: Required approval + merge authority\n\n**Merge Authority:** Either Reviewer or CODEOWNER can merge after all required approvals.\n\nSee: [Rule 13 - PR Review Routing](../blob/main/20-rules/13-github-workflow.md)`
                 });
               } catch (error) {
                 console.log(`⚠️  Could not assign reviewers: ${error.message}`);
@@ -331,13 +333,13 @@ jobs:
             const pr = context.payload.pull_request;
             const body = pr.body || '';
             const title = pr.title;
-            
+
             // Match all "Closes #123" patterns
             const closesPattern = /^\s*(closes|close|fix|fixes|fixed|resolve|resolves|resolved)[:\s]+#(\d+)/gmi;
             const bodyMatches = [...body.matchAll(closesPattern)];
             const titleMatches = [...title.matchAll(closesPattern)];
             const allMatches = [...bodyMatches, ...titleMatches];
-            
+
             if (allMatches.length === 0) {
               core.setFailed(
                 `❌ PR must reference exactly one issue using "Closes #<issue-number>"\n\n` +
@@ -375,12 +377,12 @@ jobs:
         with:
           script: |
             const issue = context.payload.issue;
-            
+
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: issue.number,
-              body: `🎉 **Idea Approved!**\n\n**Next Steps:**\n1. **Architect:** Validate technical feasibility\n2. **PO:** Refine requirements and ensure DoR satisfied\n3. Once validated → Architect adds \`state:ready\` label\n4. PM will assign to IC for implementation\n\nSee: [Rule 13 - State Transitions](../blob/main/20-rules/13-github-workflow.md)`
+              body: `🎉 **Idea Approved!**\n\n**Next Steps (Collaborative Grooming):**\n1. **PO:** Refine business requirements and ensure DoR satisfied\n2. **Architect:** Validate technical feasibility and design approach\n3. Once grooming complete → PO or Architect adds \`state:ready\` label\n4. PM will assign to IC for implementation\n\nSee: [Rule 13 - State Transitions](../blob/main/20-rules/13-github-workflow.md)`
             });
 
   notify-on-ready:
@@ -396,7 +398,7 @@ jobs:
         with:
           script: |
             const issue = context.payload.issue;
-            
+
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,

@@ -82,10 +82,10 @@ Only authorized roles can trigger transitions.
 | Transition              | Authorized Role              |
 | ----------------------- | ---------------------------- |
 | Idea → Approved         | Client, PO, EM, or Architect |
-| Approved → Ready        | Architect                    |
+| Approved → Ready        | PO or Architect              |
 | Ready → In Progress     | PM (via assignment)          |
 | In Progress → In Review | IC (via PR open)             |
-| In Review → Done        | CODEOWNER (via merge)        |
+| In Review → Done        | Reviewer or CODEOWNER        |
 | Done → Released         | DevOps                       |
 
 ## Labels
