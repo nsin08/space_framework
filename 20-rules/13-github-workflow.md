@@ -2,7 +2,7 @@
 
 **Purpose:** Define how GitHub Issues, Pull Requests, and Projects work together to implement the space_framework state machine with role-based routing.
 
-**Enforcement:** GitHub Actions (70-enforcement/13-github-workflow.yml)
+**Enforcement:** GitHub Actions (70-enforcement/18-github-workflow.yml)
 
 ---
 
@@ -408,7 +408,7 @@ CODEOWNERS file maps paths to GitHub users/teams:
 
 ## Enforcement
 
-See: `70-enforcement/13-github-workflow.yml`
+See: `70-enforcement/18-github-workflow.yml`
 
 **Automated Checks:**
 

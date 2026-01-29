@@ -25,6 +25,7 @@
 | 15 | Labeling Standard | [15-labeling-standard.yml](15-labeling-standard.yml) | Label Consistency |
 | 16 | Commit Linting | [16-commit-lint.yml](16-commit-lint.yml) | Conventional Commits |
 | 17 | File Organization | [17-file-organization.yml](17-file-organization.yml) | Rule 11: File Placement & Context Hygiene |
+| 18 | GitHub Workflow Integration | [18-github-workflow.yml](18-github-workflow.yml) | Rule 13: PR Routing, State Transitions, Auto-Assignment |
 
 ## Installation
 
