@@ -35,6 +35,7 @@ Branch names MUST follow the pattern. Non-conforming branches are REJECTED.
 | `refactor/` | Code restructure | `refactor/70-auth-module` |
 | `test/` | Test additions | `test/80-coverage` |
 | `perf/` | Performance | `perf/90-query-optimize` |
+| `hotfix/` | Emergency fix (production) | `hotfix/123-critical-crash` |
 
 ## Examples
 
@@ -48,6 +49,7 @@ chore/60-update-dependencies
 refactor/70-extract-auth-service
 test/80-increase-coverage
 perf/90-optimize-database-query
+hotfix/123-critical-crash
 ```
 
 ### ❌ Invalid Names
@@ -61,6 +63,21 @@ Feature/42-jwt-login         # Type must be lowercase
 feature/42                   # Missing slug
 ```
 
+## Branching Strategy (Recommended)
+
+This framework assumes a GitFlow-lite model:
+
+- `feature/*` branches from `develop` → merge to `develop` via PR
+- `release/*` branches from `develop` → stabilize → merge to `main` via PR
+- `hotfix/*` branches from `main` → merge to `main` via PR → back-merge to `develop` via PR
+
+### Branch Naming Exceptions
+
+- The strict `<type>/<issue-id>-<slug>` pattern applies to work branches: `feature|fix|docs|chore|refactor|test|perf|hotfix`
+- `release/*` branches are versioned (not issue-scoped). Recommended patterns:
+  - `release/v1.2.3`
+  - `release/2026-01-22`
+
 ## Protected Branches
 
 These branches have special rules:
@@ -70,7 +87,7 @@ These branches have special rules:
 | `main` | Production | ❌ Blocked |
 | `develop` | Integration | ❌ Blocked |
 | `release/*` | Release prep | ❌ Blocked |
-| `hotfix/*` | Emergency fix | Requires 2 approvals |
+| `hotfix/*` | Emergency fix | ƒ?O Blocked (break-glass only) |
 
 ## Automation Linkage
 
@@ -107,14 +124,14 @@ fi
 
 ### GitHub Action
 
-See: `70-enforcement/02-enforce-artifact-linking.yml`
+See: `70-enforcement/06-pr-validation.yml`
 
 ```yaml
 steps:
   - name: Validate branch name
     run: |
       BRANCH="${{ github.head_ref }}"
-      if [[ ! $BRANCH =~ ^(feature|fix|docs|chore|refactor|test|perf)/[0-9]+-[a-z0-9-]+$ ]]; then
+      if [[ ! $BRANCH =~ ^(feature|fix|docs|chore|refactor|test|perf|hotfix)/[0-9]+-[a-z0-9-]+$ ]]; then
         echo "::error::Invalid branch name: $BRANCH"
         exit 1
       fi

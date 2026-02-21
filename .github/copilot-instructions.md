@@ -13,12 +13,21 @@ You MUST adapt commands to the user's actual environment instead of guessing.
 ### 1) Preflight (run once per session before GitHub/Git)
 
 - Detect shell + OS and stick to that syntax for the rest of the session.
+  - If the environment is unknown, ask the user: **OS + shell + terminal** (Windows PowerShell vs WSL bash vs macOS zsh).
+  - If this repo's helper scripts are available, prefer:
+    - PowerShell: `scripts/env-preflight.ps1`
+    - bash/zsh (Linux/macOS/WSL): `scripts/env-preflight.sh`
   - If PowerShell: do NOT output bash syntax (`||`, `export`, `grep`, `$VAR`).
   - If bash/zsh: do NOT output PowerShell syntax (`Get-ChildItem`, `$env:VAR`, `;` chains with PowerShell cmdlets).
 - Detect tool availability and auth before attempting actions:
   - `git` present? (`git --version`)
   - `gh` present? (`gh --version`)
   - If you are about to create Issues/PRs/labels: `gh auth status` (if not authenticated, STOP and ask the user to authenticate; do not try alternate approaches).
+
+### 1a) Command Emission Rule (must-follow)
+
+- Emit **one** command variant matching the detected shell (PowerShell **or** bash). Do not mix syntaxes.
+- If the user explicitly asks for both, provide both variants labeled clearly.
 
 ### 2) GitHub Tooling Policy
 

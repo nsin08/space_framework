@@ -22,7 +22,7 @@ jobs:
             
             if (!titlePattern.test(pr.title)) {
               core.setFailed(
-                `❌ PR title must match format: "<type>(<scope>): <description>" or "<type>: <description>"
+                `ƒ?O PR title must match format: "<type>(<scope>): <description>" or "<type>: <description>"
                 
                 Valid types: feat, fix, chore, docs, refactor, test, perf, style, ci, revert
                 
@@ -34,7 +34,7 @@ jobs:
                 Current title: "${pr.title}"`
               );
             } else {
-              console.log(`✅ PR title format valid: ${pr.title}`);
+              console.log(`ƒo. PR title format valid: ${pr.title}`);
             }
 
   pr-issue-link:
@@ -55,7 +55,7 @@ jobs:
             
             if (!matches) {
               core.setFailed(
-                `❌ PR must reference exactly one issue using "Closes #<issue-number>" in title or body
+                `ƒ?O PR must reference exactly one issue using "Closes #<issue-number>" in title or body
                 
                 Examples of valid formats:
                 - Title: "feat: Add health endpoint (Closes #42)"
@@ -67,7 +67,7 @@ jobs:
               );
             } else {
               const issueNum = matches[2];
-              console.log(`✅ PR links to issue #${issueNum}`);
+              console.log(`ƒo. PR links to issue #${issueNum}`);
             }
 
   pr-branch-naming:
@@ -79,26 +79,34 @@ jobs:
         with:
           script: |
             const branch = context.payload.pull_request.head.ref;
-            // Pattern: feature/123-description, fix/456-slug, chore/789-name, etc.
-            const branchPattern = /^(feature|fix|chore|docs|refactor|test|hotfix)\/\d+-[a-z0-9-]+$/;
+
+            // Work branches: <type>/<issue-id>-<slug>
+            const workBranchPattern = /^(feature|fix|chore|docs|refactor|test|perf|hotfix)\/\d+-[a-z0-9-]+$/;
+            // Release branches: release/<version-or-tag> (not issue-scoped)
+            const releaseBranchPattern = /^release\/[a-z0-9][a-z0-9._-]+$/;
+            const allowed = workBranchPattern.test(branch) || releaseBranchPattern.test(branch);
             
-            if (!branchPattern.test(branch)) {
+            if (!allowed) {
               core.setFailed(
-                `❌ Branch name must follow pattern: <type>/<issue-id>-<slug>
+                `ƒ?O Branch name must follow:
                 
-                Valid types: feature, fix, chore, docs, refactor, test, hotfix
+                - Work branches: <type>/<issue-id>-<slug>
+                - Release branches: release/<version-or-tag>
+                
+                Valid work types: feature, fix, chore, docs, refactor, test, perf, hotfix
                 
                 Examples:
                 - feature/42-health-endpoint
                 - fix/99-null-pointer
                 - chore/15-update-deps
                 - docs/8-api-readme
+                - release/v1.2.3
                 
                 Current branch: "${branch}"
                 See: 20-rules/07-branch-naming.md`
               );
             } else {
-              console.log(`✅ Branch naming valid: ${branch}`);
+              console.log(`ƒo. Branch naming valid: ${branch}`);
             }
 
   pr-no-draft:
@@ -111,7 +119,7 @@ jobs:
         with:
           script: |
             core.setFailed(
-              `❌ Draft PRs cannot be merged
+              `ƒ?O Draft PRs cannot be merged
               
               Please mark as "Ready for review" before merging.
               
@@ -143,7 +151,7 @@ jobs:
             
             if (body.length < 20 || hasPlaceholder) {
               core.setFailed(
-                `❌ PR description is incomplete or contains placeholders
+                `ƒ?O PR description is incomplete or contains placeholders
                 
                 Please fill out the PR template completely:
                 - Summary of changes
@@ -154,7 +162,7 @@ jobs:
                 
                 See: .github/pull_request_template.md (install from 50-templates/05-pull-request.md)`);
             } else {
-              console.log('✅ PR template adequately filled');
+              console.log('ƒo. PR template adequately filled');
             }
 
   pr-no-wip:
@@ -170,7 +178,7 @@ jobs:
             
             if (wipPatterns.some(p => p.test(pr.title))) {
               core.setFailed(
-                `❌ WIP (Work In Progress) PRs cannot be merged
+                `ƒ?O WIP (Work In Progress) PRs cannot be merged
                 
                 Please remove WIP marker when ready for review:
                 - Remove "WIP:" prefix from title
@@ -179,5 +187,5 @@ jobs:
                 
                 WIP PRs should be saved as drafts instead.`);
             } else {
-              console.log('✅ Not a WIP PR');
+              console.log('ƒo. Not a WIP PR');
             }
