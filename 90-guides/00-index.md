@@ -20,6 +20,9 @@
 | 05 | GitHub Workflow Migration | [Migration guide](04-github-workflow-migration.md) | Maintainers | Optional Rule 13 setup |
 | 09 | **Release + Versioning (Phase A)** | [09-release-versioning.md](09-release-versioning.md) | **Maintainers, Tech Leads** | **SemVer, changelog, upgrade notes, and release checklist** |
 | 10 | Solo mode | [Policy preview](10-solo-mode.md) | Solo developers | Evaluate proposed requirements locally |
+| 11 | Solo PR checks | [Solo Mode on GitHub](11-solo-github.md) | Solo developers | Configure the optional PR gate and record owner acceptance |
+| 12 | Task handoffs | [Persistent Solo task handoffs](12-solo-handoffs.md) | Solo developers | Checkpoint, verify, and resume a task |
+| 13 | Solo installation | [Install and upgrade Solo Mode](13-solo-installation.md) | Maintainers | Preview adoption and upgrade managed files |
 
 ---
 
