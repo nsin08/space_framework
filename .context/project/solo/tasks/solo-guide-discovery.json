@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "solo-guide-discovery",
+  "title": "Make installed Solo commands discoverable in the guide index",
+  "issue": null,
+  "state": "in-progress",
+  "revision": 3,
+  "created_at": "2026-12-23T11:39:47+00:00",
+  "next_action": "Run python -m unittest discover -s tests -v",
+  "completed": [
+    "Linked the three Solo guides and checked their targets"
+  ],
+  "decisions": [],
+  "blockers": [],
+  "evidence": [
+    {
+      "result": "Guide index links to all three existing Solo guides: passed",
+      "recorded_at": "2026-12-23T11:40:06+00:00",
+      "snapshot": {
+        "branch": "feature/solo-mode-phase-6",
+        "commit": "b68a9f129bb6e495e909a87cfd924f60f2af577a",
+        "dirty": false,
+        "source_tree": "78f129dd11ec8b6e728642cbe968d9f098381624ab02dbdf6e62e217305bb506"
+      },
+      "verification": {
+        "label": "Guide index links to all three existing Solo guides",
+        "outcome": "passed",
+        "exit_code": 0,
+        "started_at": "2026-12-23T11:40:06+00:00",
+        "checkout_changed": false
+      }
+    }
+  ],
+  "snapshot": {
+    "branch": "feature/solo-mode-phase-6",
+    "commit": "b68a9f129bb6e495e909a87cfd924f60f2af577a",
+    "dirty": false,
+    "source_tree": "78f129dd11ec8b6e728642cbe968d9f098381624ab02dbdf6e62e217305bb506"
+  },
+  "updated_at": "2026-12-23T11:40:06+00:00",
+  "handoff": "Guide links passed. Run the full regression suite before requesting owner acceptance."
+}
