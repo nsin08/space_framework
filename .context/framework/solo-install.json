@@ -1,0 +1,9 @@
+{
+  "files": {
+    "scripts/requirements-policy.txt": "195d92b82f91999cc32a0a29cf4f1969d11a2d4dac95317dd6cad57b61e1add0",
+    "scripts/space_policy.py": "53f2ed3016a803c3e6f5ce4cef7a3ec25b3d09e72bad1da37e5c8aba3550e7fd",
+    "scripts/space_solo_gate.py": "009ca90c2edc710a4c27fe6581a91eeda6a78a4ac2b6553533948c58752907de",
+    "scripts/space_task.py": "98420e2eca62a68e2e37046ef7f95d21541903f0c3e143bbd08a011e110351b2"
+  },
+  "version": 1
+}
