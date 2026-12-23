@@ -55,3 +55,5 @@ merge and release authority. AI review is advisory evidence. Team review counts
 follow the existing target branch rules. A null requirement defers to team policy.
 
 Run the regression suite with `python -m unittest discover -s tests -v`.
+
+For PR checks and owner acceptance, see [Solo Mode on GitHub](11-solo-github.md).

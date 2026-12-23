@@ -1,0 +1,39 @@
+# Copy to .github/workflows/solo-policy.yml when opting in to Solo mode.
+name: Solo policy
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft, edited]
+  issue_comment:
+    types: [created, edited, deleted]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  statuses: write
+concurrency:
+  group: solo-policy-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.event.pull_request || github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+    steps:
+      - name: Resolve target commit
+        id: target
+        run: |
+          base=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .base.sha)
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+      - name: Check out policy from the target commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.target.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r scripts/requirements-policy.txt
+      - run: python scripts/space_solo_gate.py --repo "$GITHUB_REPOSITORY" --pr "$PR_NUMBER"
