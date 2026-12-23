@@ -7,6 +7,8 @@ GitHub after acceptance and the required checks pass.
 
 ## Set up a Solo repository
 
+The [Solo installer](13-solo-installation.md) can copy the tools and optional workflow below.
+
 1. Review and commit the [Solo profile](../60-examples/solo-profile.yaml) as
    `.context/framework/profile.yaml` on the intended target branch. Set the
    correct owner login.

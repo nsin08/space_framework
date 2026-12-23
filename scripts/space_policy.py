@@ -15,7 +15,7 @@ SENSITIVE = ("auth", "security", "infra", "infrastructure", "migrations")
 POLICY_FILES = (
     ".github/**", ".context/framework/**", "70-enforcement/**", "20-rules/**",
     "scripts/space_policy.py", "scripts/space_solo_gate.py", "scripts/requirements-policy.txt",
-    "scripts/install_framework.py", "60-examples/solo-policy-workflow.yml", "CODEOWNERS",
+    "scripts/install_framework.py", "scripts/install_solo.py", "60-examples/solo-policy-workflow.yml", "CODEOWNERS",
 )
 
 

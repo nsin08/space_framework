@@ -70,3 +70,5 @@ Checkpoints use a per-task lock and publish the updated record atomically. If
 a process terminates before clearing its lock, first verify that no checkpoint
 is running. Then remove the task's hidden `.TASK-ID.lock` directory and retry
 from `resume`. Commit only the task's JSON file.
+
+The [Solo installer](13-solo-installation.md) also installs this CLI.

@@ -59,3 +59,5 @@ Run the regression suite with `python -m unittest discover -s tests -v`.
 For PR checks and owner acceptance, see [Solo Mode on GitHub](11-solo-github.md).
 
 For saving and resuming task context, see [Persistent Solo task handoffs](12-solo-handoffs.md).
+
+For repeatable adoption and upgrades, see [Install and upgrade Solo Mode](13-solo-installation.md).
