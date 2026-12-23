@@ -1,6 +1,6 @@
-# Rule 06: CODEOWNER Merge Only
+# Rule 06: Reviewer & CODEOWNER Merge Authority
 
-**Purpose:** Only CODEOWNER can merge PRs. Critical control point.
+**Purpose:** Authorized Reviewer OR CODEOWNER can merge PRs after approval. Critical control point.
 
 **Enforcement:** Branch Protection + GitHub Actions
 
@@ -8,29 +8,41 @@
 
 ## Summary
 
-Merge authority is EXCLUSIVELY held by CODEOWNER. No exceptions. This is the critical control that ensures quality.
+Merge authority is held by **Reviewer** or **CODEOWNER** after required approvals. This balances quality control with team velocity.
 
-## The Rule (ABSOLUTE)
+## The Rule (Updated for Collaborative Model)
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │                                                                      │
-│   🟢 CODEOWNER = ONLY role that can merge                             │
+│   🟢 REVIEWER or CODEOWNER = Can merge after approvals                │
+│                                                                      │
+│   ✅ Reviewer CAN merge (after required approvals)                    │
+│   ✅ CODEOWNER CAN merge (always - final authority)                   │
 │                                                                      │
 │   ❌ Implementer CANNOT merge (even own PR)                           │
-│   ❌ Reviewer CANNOT merge (can only approve)                         │
 │   ❌ PM CANNOT merge                                                  │
-│   ❌ Architect CANNOT merge                                           │
+│   ❌ Architect CANNOT merge (advisory role)                           │
 │   ❌ AI Agent CANNOT merge                                            │
 │                                                                      │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-## CODEOWNER Responsibilities
+## BREAKING CHANGE (Issue #29 Refinement)
 
-### Pre-Merge Checklist
+**Previous:** Only CODEOWNER could merge  
+**Now:** Reviewer OR CODEOWNER can merge  
+**Rationale:** Aligns with industry practice (Jira, GitHub standard workflows) where:
 
-1. [ ] All required reviews approved
+- Business/Technical teams collaborate on grooming (PO + Architect)
+- Reviewer/QA can merge after verification
+- CODEOWNER remains involved as required reviewer, not bottleneck
+
+## Reviewer & CODEOWNER Responsibilities
+
+### Pre-Merge Checklist (Required for Either Role)
+
+1. [ ] All required reviews approved (including CODEOWNER)
 2. [ ] CI/CD status checks passing
 3. [ ] Evidence mapping complete in PR
 4. [ ] No unresolved conversations
@@ -38,15 +50,15 @@ Merge authority is EXCLUSIVELY held by CODEOWNER. No exceptions. This is the cri
 6. [ ] DoD checklist satisfied
 7. [ ] Security scans clean (if applicable)
 
-### CODEOWNER MUST Verify
+### Merger MUST Verify
 
-| Check | Action |
-|-------|--------|
-| **Tests exist** | Each criterion has corresponding test |
-| **Tests pass** | CI is green |
-| **Docs updated** | README/API docs reflect changes |
-| **No secrets** | No credentials/tokens in code |
-| **No regressions** | Existing functionality preserved |
+| Check              | Action                                |
+| ------------------ | ------------------------------------- |
+| **Tests exist**    | Each criterion has corresponding test |
+| **Tests pass**     | CI is green                           |
+| **Docs updated**   | README/API docs reflect changes       |
+| **No secrets**     | No credentials/tokens in code         |
+| **No regressions** | Existing functionality preserved      |
 
 ## CODEOWNERS File Setup
 
@@ -69,6 +81,7 @@ These map directly to GitHub Branch Protection / Rulesets.
 **Override/bypass:** repo owner (`@nsin08`) only.
 
 ### main (production)
+
 - Block direct pushes: ✅
 - Block force pushes + deletions: ✅
 - Require PR before merging: ✅
@@ -81,6 +94,7 @@ These map directly to GitHub Branch Protection / Rulesets.
 - Require linear history: ✅
 
 ### develop (integration)
+
 - Block direct pushes: ✅
 - Block force pushes: ✅
 - Require PR before merging: ✅
@@ -90,7 +104,8 @@ These map directly to GitHub Branch Protection / Rulesets.
 - Required status checks: ✅ `build`, `unit`, `lint`
 - Restrict who can push: ✅ maintainers/seniors only
 
-### release/* (stabilization)
+### release/\* (stabilization)
+
 - Block direct pushes: ✅
 - Block force pushes + deletions: ✅
 - Require PR before merging: ✅
@@ -100,7 +115,8 @@ These map directly to GitHub Branch Protection / Rulesets.
 - Required status checks: ✅ full test suite
 - Restrict who can push: ✅ release managers only
 
-### hotfix/* (emergency)
+### hotfix/\* (emergency)
+
 - Block direct pushes: ✅ (break-glass only)
 - Block force pushes: ✅
 - Require PR before merging: ✅
@@ -109,24 +125,26 @@ These map directly to GitHub Branch Protection / Rulesets.
 - Required status checks: ✅ `build`, `tests`
 - Restrict who can push: ✅ maintainers only
 
-### feature/* (dev branches)
+### feature/\* (dev branches)
+
 - No protection (direct pushes + force pushes allowed)
 - All merges go via PR into `develop` (process rule)
 
 **Merge method (repo setting; not branch protection):**
+
 - Allow merge commits: ❌
 - Allow squash merging: ✅
 - Allow rebase merging: ✅
 
 ## Why This Matters
 
-| Without This Rule | With This Rule |
-|------------------|----------------|
-| Anyone can merge untested code | Only CODEOWNER after verification |
-| Quality inconsistent | Consistent quality gate |
-| No accountability | Clear accountability |
-| Secrets can slip through | Final check before merge |
-| Regressions reach production | Caught before merge |
+| Without This Rule              | With This Rule                              |
+| ------------------------------ | ------------------------------------------- |
+| Anyone can merge untested code | Only Reviewer/CODEOWNER after verification  |
+| Quality inconsistent           | Consistent quality gate                     |
+| No accountability              | Clear accountability with required approval |
+| Secrets can slip through       | Final check before merge                    |
+| Regressions reach production   | Caught before merge                         |
 
 ## Merge Workflow
 
@@ -134,21 +152,37 @@ These map directly to GitHub Branch Protection / Rulesets.
 ┌──────────────────────────────────────────────────────────────────────┐
 │                         MERGE FLOW                                   │
 │                                                                      │
-│   IC opens PR ──► Reviewer approves ──► CODEOWNER verifies ──► Merge   │
+│   IC opens PR ──► Reviewer approves ──► CODEOWNER approves ──► Merge  │
 │       │              │                     │                    │     │
 │       ▼              ▼                     ▼                    ▼     │
-│   Evidence        Code review          Pre-merge            Squash   │
-│   mapped          done                 checklist            merge    │
+│   Evidence        Code review          Required            Reviewer  │
+│   mapped          done                 approval            or        │
+│                                                        CODEOWNER │
+│                                                        can merge │
 │                                                                      │
 │   ❌ Cannot merge own PR                                             │
-│   ❌ Cannot skip reviewer                                            │
+│   ❌ Cannot skip CODEOWNER approval                                 │
 │   ❌ Cannot merge with failing CI                                    │
 │                                                                      │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
+│ │ │ │ │ │
+│ ▼ ▼ ▼ ▼ │
+│ Evidence Code review Pre-merge Squash │
+│ mapped done checklist merge │
+│ │
+│ ❌ Cannot merge own PR │
+│ ❌ Cannot skip reviewer │
+│ ❌ Cannot merge with failing CI │
+│ │
+└──────────────────────────────────────────────────────────────────────┘
+
+```
+
 ---
 
-**Rule ID:** 06-CODEOWNER-MERGE-ONLY  
-**Severity:** ABSOLUTE  
+**Rule ID:** 06-CODEOWNER-MERGE-ONLY
+**Severity:** ABSOLUTE
 **Navigation:** [Rules Index](00-index.md) | [↑ Framework Home](../README.md)
+```

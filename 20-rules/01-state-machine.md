@@ -20,9 +20,9 @@ All work flows through defined states. Every transition is enforced.
 │  Idea ───► Approved ───► Ready ───► In Progress ───► In Review ───► Done ───► Released
 │   │        │            │            │               │             │          │
 │   │        │            │            │               │             │          │
-│   │      Client      Architect      PM            IC           Reviewer   CODEOWNER  DevOps
-│   │      approves    validates    assigns       opens PR      approves    merges    deploys
-│   │                                                                                    │
+│   │    Client/PO/   Architect      PM            IC           Reviewer   CODEOWNER  DevOps
+│   │    EM/Arch      validates    assigns       opens PR      approves    merges    deploys
+│   │    approves                                                                      │
 │   └─────► Rejected (terminal)                                                          │
 │                                                                                         │
 │   Alternative paths:                                                                    │
@@ -35,15 +35,15 @@ All work flows through defined states. Every transition is enforced.
 
 ## State Definitions
 
-| State | Label | Owner | Entry Criteria | Exit Criteria |
-|-------|-------|-------|----------------|---------------|
-| **Idea** | `state:idea` | Client | Idea template complete | Client approval OR rejection |
-| **Approved** | `state:approved` | PO/Arch | Client labeled approved | Architect validates feasibility |
-| **Ready** | `state:ready` | PM | DoR 100% satisfied | PM assigns IC |
-| **In Progress** | `state:in-progress` | IC | IC assigned, accepts | PR opened with valid link |
-| **In Review** | `state:in-review` | Reviewer | PR links to Story | All reviews approved, CI green |
-| **Done** | `state:done` | CODEOWNER | CODEOWNER merged | Release authorized |
-| **Released** | `state:released` | DevOps | Deployed + verified | N/A (terminal) |
+| State           | Label               | Owner        | Entry Criteria               | Exit Criteria                     |
+| --------------- | ------------------- | ------------ | ---------------------------- | --------------------------------- |
+| **Idea**        | `state:idea`        | Client/PO/EM | Idea template complete       | Stakeholder approval OR rejection |
+| **Approved**    | `state:approved`    | PO/Arch      | Stakeholder labeled approved | Architect validates feasibility   |
+| **Ready**       | `state:ready`       | PM           | DoR 100% satisfied           | PM assigns IC                     |
+| **In Progress** | `state:in-progress` | IC           | IC assigned, accepts         | PR opened with valid link         |
+| **In Review**   | `state:in-review`   | Reviewer     | PR links to Story            | All reviews approved, CI green    |
+| **Done**        | `state:done`        | CODEOWNER    | CODEOWNER merged             | Release authorized                |
+| **Released**    | `state:released`    | DevOps       | Deployed + verified          | N/A (terminal)                    |
 
 ## Transition Rules
 
@@ -79,14 +79,14 @@ Items can move backward for legitimate rework.
 
 Only authorized roles can trigger transitions.
 
-| Transition | Authorized Role |
-|------------|----------------|
-| Idea → Approved | Client only |
-| Approved → Ready | Architect |
-| Ready → In Progress | PM (via assignment) |
-| In Progress → In Review | IC (via PR open) |
-| In Review → Done | CODEOWNER (via merge) |
-| Done → Released | DevOps |
+| Transition              | Authorized Role              |
+| ----------------------- | ---------------------------- |
+| Idea → Approved         | Client, PO, EM, or Architect |
+| Approved → Ready        | PO or Architect              |
+| Ready → In Progress     | PM (via assignment)          |
+| In Progress → In Review | IC (via PR open)             |
+| In Review → Done        | Reviewer or CODEOWNER        |
+| Done → Released         | DevOps                       |
 
 ## Labels
 
@@ -115,10 +115,10 @@ See: `70-enforcement/01-enforce-state-machine.yml`
 
 ## Exceptions
 
-| Exception | When | Process |
-|-----------|------|--------|
-| Hotfix | Production emergency | Fast-track with 2-lead approval, post-incident review |
-| Chore | Docs-only changes | Can skip Approved (still needs Ready) |
+| Exception | When                 | Process                                               |
+| --------- | -------------------- | ----------------------------------------------------- |
+| Hotfix    | Production emergency | Fast-track with 2-lead approval, post-incident review |
+| Chore     | Docs-only changes    | Can skip Approved (still needs Ready)                 |
 
 ---
 

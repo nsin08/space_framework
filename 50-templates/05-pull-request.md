@@ -2,29 +2,42 @@
 
 <!-- What does this PR do? -->
 
+<!--
+NOTE: This PR will be auto-assigned reviewers based on:
+- Changed file paths (CODEOWNERS)
+- Role-based routing (Architect/Reviewer/PenTester/CODEOWNER)
+- Security-sensitive paths
+
+Opening this PR auto-transitions the linked Issue to `state:in-review`.
+Merging this PR auto-transitions the linked Issue to `state:done`.
+
+See: 20-rules/13-github-workflow.md
+-->
+
 Closes #<!-- issue-number -->
 
 ## Changes
 
 <!-- List specific changes -->
 
-- 
-- 
-- 
+-
+-
+-
 
 ## Evidence Mapping
 
 <!-- Map each acceptance criterion to test evidence -->
 
 | Criterion | Test | Location | Status |
-|-----------|------|----------|--------|
-| | | | ✅/❌ |
-| | | | ✅/❌ |
-| | | | ✅/❌ |
+| --------- | ---- | -------- | ------ |
+|           |      |          | ✅/❌  |
+|           |      |          | ✅/❌  |
+|           |      |          | ✅/❌  |
 
 ## Checklist
 
 ### Code Quality
+
 - [ ] All acceptance criteria met with evidence above
 - [ ] Tests added and passing
 - [ ] No regressions (existing tests pass)
@@ -32,11 +45,13 @@ Closes #<!-- issue-number -->
 - [ ] No debug statements or commented code
 
 ### Documentation
+
 - [ ] README updated (if applicable)
 - [ ] API docs updated (if applicable)
 - [ ] Code comments for complex logic
 
 ### Process
+
 - [ ] PR linked to story (`Closes #`)
 - [ ] Branch follows naming convention
 - [ ] Branch up to date with main
@@ -47,8 +62,8 @@ Closes #<!-- issue-number -->
 <!-- Before/after screenshots -->
 
 | Before | After |
-|--------|-------|
-| | |
+| ------ | ----- |
+|        |       |
 
 ## Notes for Reviewers
 

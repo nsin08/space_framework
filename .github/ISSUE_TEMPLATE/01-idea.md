@@ -1,8 +1,23 @@
 ---
-name: "💡 Idea"
+name: '💡 Idea'
 about: Submit a new business idea or feature request
-labels: ["type:idea", "state:idea"]
+labels: ['type:idea', 'state:idea']
 ---
+
+<!--
+🎯 WHO CAN CREATE IDEAS?
+- Client: Business features, customer requests, product enhancements
+- Product Owner (PO): Product improvements, feature refinements, backlog items
+- Engineering Manager (EM): Technical debt, refactoring, infrastructure improvements
+- Architect: Architectural spikes, research, proof-of-concepts
+
+📋 WORKFLOW:
+Idea → Approved → Ready → In Progress → In Review → Done → Released
+
+✅ APPROVAL: Client, PO, EM, or Architect can add `state:approved` label
+
+See: 20-rules/13-github-workflow.md
+-->
 
 # 💡 Idea: [Title]
 
@@ -18,9 +33,9 @@ labels: ["type:idea", "state:idea"]
 
 <!-- How will we know this is successful? Be measurable. -->
 
-1. 
-2. 
-3. 
+1.
+2.
+3.
 
 ## Business Value
 
