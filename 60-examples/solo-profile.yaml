@@ -1,0 +1,6 @@
+version: 1
+mode: solo
+owner: nsin08
+high_risk_paths:
+  - "deploy/**"
+  - "db/schema/**"
