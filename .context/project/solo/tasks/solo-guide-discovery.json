@@ -3,12 +3,13 @@
   "id": "solo-guide-discovery",
   "title": "Make installed Solo commands discoverable in the guide index",
   "issue": null,
-  "state": "in-progress",
-  "revision": 4,
+  "state": "ready-for-acceptance",
+  "revision": 6,
   "created_at": "2026-12-23T11:39:47+00:00",
-  "next_action": "Run python -m unittest discover -s tests -v",
+  "next_action": "Owner reviews the three guide index links and the pilot findings",
   "completed": [
-    "Linked the three Solo guides and checked their targets"
+    "Linked the three Solo guides and checked their targets",
+    "Recovered the handoff in a fresh clone and passed the full regression suite"
   ],
   "decisions": [],
   "blockers": [],
@@ -46,14 +47,31 @@
         "started_at": "2026-12-23T11:40:26+00:00",
         "checkout_changed": false
       }
+    },
+    {
+      "result": "Regression suite with pilot report included: passed",
+      "recorded_at": "2026-12-23T11:41:56+00:00",
+      "snapshot": {
+        "branch": "feature/solo-mode-phase-6",
+        "commit": "8278b59014e7c37316c766274d6e6414e673c67a",
+        "dirty": false,
+        "source_tree": "f005b1ffe0ff31e4681a3e3b8612e52096c85a1303e4d4760eb904911687d987"
+      },
+      "verification": {
+        "label": "Regression suite with pilot report included",
+        "outcome": "passed",
+        "exit_code": 0,
+        "started_at": "2026-12-23T11:41:40+00:00",
+        "checkout_changed": false
+      }
     }
   ],
   "snapshot": {
     "branch": "feature/solo-mode-phase-6",
-    "commit": "cf9334ba9d8ba202be158b082bee1d61015bae88",
+    "commit": "8278b59014e7c37316c766274d6e6414e673c67a",
     "dirty": false,
-    "source_tree": "78f129dd11ec8b6e728642cbe968d9f098381624ab02dbdf6e62e217305bb506"
+    "source_tree": "f005b1ffe0ff31e4681a3e3b8612e52096c85a1303e4d4760eb904911687d987"
   },
-  "updated_at": "2026-12-23T11:40:42+00:00",
-  "handoff": "Guide links passed. Run the full regression suite before requesting owner acceptance."
+  "updated_at": "2026-12-23T11:41:56+00:00",
+  "handoff": "See .context/project/solo/pilot.md for measurements and limits."
 }
