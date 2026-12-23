@@ -189,7 +189,9 @@ INPUTS (fill in):
 
 ---
 
-## Rule 13: GitHub Workflow Integration Setup
+## Optional Rule 13 setup for GitHub workflow integration
+
+The Python installer skips workflow 18. Install it separately after configuring reviewer routing.
 
 ### 1. Install Enforcement Workflow
 

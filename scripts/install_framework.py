@@ -62,6 +62,9 @@ def main() -> int:
     if not source_workflows.exists():
         raise FileNotFoundError(f"Missing workflows directory: {source_workflows}")
     for workflow in source_workflows.glob("*.yml"):
+        # Rule 13 requires separate CODEOWNERS and routing setup.
+        if workflow.name == "18-github-workflow.yml":
+            continue
         copy_file(workflow, target_workflows / workflow.name)
 
     copy_file(source_copilot, target_copilot)
