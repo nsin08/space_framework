@@ -4,7 +4,7 @@
   "title": "Make installed Solo commands discoverable in the guide index",
   "issue": null,
   "state": "in-progress",
-  "revision": 3,
+  "revision": 4,
   "created_at": "2026-12-23T11:39:47+00:00",
   "next_action": "Run python -m unittest discover -s tests -v",
   "completed": [
@@ -29,14 +29,31 @@
         "started_at": "2026-12-23T11:40:06+00:00",
         "checkout_changed": false
       }
+    },
+    {
+      "result": "Full regression suite in fresh clone: passed",
+      "recorded_at": "2026-12-23T11:40:42+00:00",
+      "snapshot": {
+        "branch": "feature/solo-mode-phase-6",
+        "commit": "cf9334ba9d8ba202be158b082bee1d61015bae88",
+        "dirty": false,
+        "source_tree": "78f129dd11ec8b6e728642cbe968d9f098381624ab02dbdf6e62e217305bb506"
+      },
+      "verification": {
+        "label": "Full regression suite in fresh clone",
+        "outcome": "passed",
+        "exit_code": 0,
+        "started_at": "2026-12-23T11:40:26+00:00",
+        "checkout_changed": false
+      }
     }
   ],
   "snapshot": {
     "branch": "feature/solo-mode-phase-6",
-    "commit": "b68a9f129bb6e495e909a87cfd924f60f2af577a",
+    "commit": "cf9334ba9d8ba202be158b082bee1d61015bae88",
     "dirty": false,
     "source_tree": "78f129dd11ec8b6e728642cbe968d9f098381624ab02dbdf6e62e217305bb506"
   },
-  "updated_at": "2026-12-23T11:40:06+00:00",
+  "updated_at": "2026-12-23T11:40:42+00:00",
   "handoff": "Guide links passed. Run the full regression suite before requesting owner acceptance."
 }
