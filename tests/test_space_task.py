@@ -82,6 +82,52 @@ class TaskTests(unittest.TestCase):
                           "--state", "in-progress")
         self.assertEqual(result["blockers"], [])
 
+    def test_verification_is_recorded_and_exposed_by_status(self):
+        self.start()
+        checkpoint = self.cli("checkpoint", "42-pdf", "--revision", "1",
+                              "--handoff", "Check the scanned fixture")
+        self.assertEqual(checkpoint["handoff"], "Check the scanned fixture")
+        result = self.cli("verify", "42-pdf", "--revision", "2", "--label", "Unit tests",
+                          "--", sys.executable, "-c", "print('check output')")
+        latest = self.cli("status", "42-pdf")["latest_verification"]
+        self.assertEqual(result["revision"], 3)
+        self.assertEqual(result["state"], "in-progress")
+        self.assertEqual(result["evidence"][-1], latest)
+        self.assertEqual(latest["verification"]["outcome"], "passed")
+        self.assertEqual(latest["freshness"], "same-commit")
+        self.assertEqual(self.cli("resume", "42-pdf")["handoff"], "Check the scanned fixture")
+
+    def test_failed_checks_and_changed_checkout_are_recorded(self):
+        self.start()
+        for revision, label, code, outcome, timeout in (
+            (1, "Failure", "raise SystemExit(7)", "failed", "30"),
+            (2, "Mutation", "open('generated.txt', 'w').write('changed')", "checkout-changed", "30"),
+            (3, "Slow", "import time; time.sleep(5)", "timed-out", "1"),
+        ):
+            with self.subTest(outcome=outcome):
+                result = subprocess.run(
+                    [sys.executable, str(CLI), "verify", "42-pdf", "--revision", str(revision),
+                     "--label", label, "--timeout", timeout, "--", sys.executable, "-c", code],
+                    cwd=self.root, capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 1, result.stderr)
+                saved = self.cli("status", "42-pdf")["latest_verification"]
+                self.assertEqual(saved["verification"]["outcome"], outcome)
+                self.assertEqual(self.cli("status", "42-pdf")["revision"], revision + 1)
+                if outcome == "failed":
+                    self.assertEqual(saved["verification"]["exit_code"], 7)
+                elif outcome == "checkout-changed":
+                    self.assertEqual(saved["freshness"], "changed-during-verification")
+
+    def test_stale_verification_does_not_run_command(self):
+        self.start()
+        self.cli("checkpoint", "42-pdf", "--revision", "1")
+        self.assertIn("revision changed", self.cli(
+            "verify", "42-pdf", "--revision", "1", "--label", "Stale", "--", sys.executable,
+            "-c", "open('unexpected.txt', 'w').close()", success=False,
+        ))
+        self.assertFalse((self.root / "unexpected.txt").exists())
+
     def test_rejects_path_ids_and_unsupported_records(self):
         self.assertIn("lowercase task ID", self.cli("resume", "../42-pdf", success=False))
         self.start()

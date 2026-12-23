@@ -18,6 +18,31 @@ commit, and the current checkout. Use the revision returned by `resume` when
 saving the next checkpoint. A stale revision is rejected. Multiple tasks can
 be open, and each task has its own ID and revision history in Git.
 
+## Run and record verification
+
+```powershell
+python scripts/space_task.py checkpoint 42-pdf --revision 2 --handoff "Read the fixture notes before integration"
+python scripts/space_task.py verify 42-pdf --revision 3 --label "Unit tests" -- python -m unittest discover -s tests -v
+python scripts/space_task.py status 42-pdf
+python scripts/space_task.py resume 42-pdf
+```
+
+`status TASK-ID` shows the current checkout and latest recorded verification.
+`checkpoint --handoff` stores a summary for the next session, and `resume` includes
+that summary and all recorded evidence. Use the current task revision for each write.
+
+`verify` runs one explicitly supplied command from the checkout. Put the
+executable and its arguments after `--`. Set `--timeout SECONDS` to override the
+300-second default. The task record stores the check label, timestamps, exit code,
+outcome, and source snapshot. Command output goes to stderr and the report goes
+to stdout as JSON. Use a label without secrets.
+
+Exit code 0 means the command passed and its pre/post checkout snapshots matched.
+Exit code 1 means the run recorded a failure, timeout, launch error, or observed
+checkout change. Exit code 2 means the invocation or task could not be processed.
+Evidence captured with a dirty checkout remains unconfirmed. This command records
+local verification. Owner acceptance and required GitHub checks still apply.
+
 ## Working with handoffs
 
 - Use `--state blocked --blocker "Waiting for fixture"` to record a blocker.
